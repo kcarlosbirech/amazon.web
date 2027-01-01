@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Scheduling | HirePath</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="interviews.css">
+</head>
+<body>
+  <header class="interview-header">
+    <a class="interview-brand" href="jobs.html"><span>H</span><strong>HirePath</strong></a>
+    <a href="jobs.html">← Find jobs</a>
+  </header>
+  <main class="interview-page">
+    <section class="interview-heading"><div><p class="eyebrow">INTERVIEWS</p><h1>Schedule and manage interviews</h1><p>Choose a time, select an interview type, and keep every conversation organized.</p></div><button id="schedule-interview" type="button">+ Schedule interview</button></section>
+    <section class="interview-summary"><article><span>Upcoming</span><strong id="interview-upcoming">0</strong></article><article><span>Completed</span><strong id="interview-completed">0</strong></article><article><span>Cancelled</span><strong id="interview-cancelled">0</strong></article></section>
+    <section class="interview-panel"><div class="panel-heading"><div><h2>Interview schedule</h2><p>Candidate and recruiter interview activity</p></div><select id="interview-filter"><option value="">All interviews</option><option>Scheduled</option><option>Completed</option><option>Cancelled</option></select></div><div id="interview-list"></div></section>
+  </main>
+
+  <dialog id="interview-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>Schedule interview</h2><form id="interview-form"><label>Candidate name<input id="interview-candidate" required></label><label>Role<input id="interview-role" required></label><label>Interview type<select id="interview-type"><option>Recruiter screen</option><option>Technical interview</option><option>Portfolio review</option><option>Hiring manager</option><option>Final interview</option></select></label><div class="form-grid"><label>Date<input id="interview-date" type="date" required></label><label>Time<select id="interview-time"><option>9:00 AM</option><option>10:30 AM</option><option>1:00 PM</option><option>2:30 PM</option><option>4:00 PM</option></select></label></div><label>Interview format<select id="interview-format"><option>Video call</option><option>Phone call</option><option>On-site</option></select></label><label>Notes<textarea id="interview-notes" placeholder="Optional interview notes"></textarea></label><button type="submit">Schedule interview</button></form></dialog>
+  <div id="interview-toast" role="status"></div>
+  <script src="interviews.js"></script>
+</body>
+</html>
