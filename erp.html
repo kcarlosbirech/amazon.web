@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Resource Planning Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="erp.css">
+</head>
+<body>
+  <aside class="erp-sidebar" id="erp-sidebar">
+    <a class="erp-brand" href="#"><span>ERP</span><div><strong>Nexus</strong><small>Business Suite</small></div></a>
+    <nav>
+      <p>WORKSPACE</p>
+      <button class="active" data-module="overview">▦ <span>Overview</span></button>
+      <button data-module="finance">◫ <span>Finance</span></button>
+      <button data-module="hr">♙ <span>Human Resources</span></button>
+      <button data-module="sales">↗ <span>Sales</span></button>
+      <button data-module="inventory">▤ <span>Inventory</span></button>
+      <p>MANAGEMENT</p>
+      <button data-action="reports">▥ <span>Reports</span></button>
+      <button data-action="settings">⚙ <span>Settings</span></button>
+    </nav>
+    <div class="sidebar-profile"><span>AD</span><div><strong>Admin User</strong><small>Administrator</small></div></div>
+  </aside>
+
+  <div class="erp-shell">
+    <header class="erp-topbar">
+      <button id="erp-menu" type="button" aria-label="Toggle navigation">☰</button>
+      <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="module-title">Overview</strong></div>
+      <div class="topbar-tools">
+        <label class="global-search">⌕ <input id="global-search" type="search" placeholder="Search ERP…"></label>
+        <button type="button" id="notification-button" aria-label="Notifications">♢<span>3</span></button>
+        <button type="button" id="export-data">Export</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="overview-module" class="erp-module">
+        <div class="page-heading">
+          <div><p class="eyebrow">BUSINESS OVERVIEW</p><h1>Enterprise dashboard</h1><p>Monitor performance across every department.</p></div>
+          <div class="heading-actions"><select id="period-filter"><option value="month">This month</option><option value="quarter">This quarter</option><option value="year">This year</option></select><button class="primary" id="quick-add">+ New transaction</button></div>
+        </div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-label"><span>Revenue</span><b class="positive">↗ 12.8%</b></div><strong id="kpi-revenue">$0</strong><small>vs. previous period</small><div class="sparkline" id="revenue-spark"></div></article>
+          <article class="kpi-card"><div class="kpi-label"><span>Operating Expenses</span><b class="negative">↗ 4.2%</b></div><strong id="kpi-expenses">$0</strong><small>vs. previous period</small><div class="sparkline" id="expense-spark"></div></article>
+          <article class="kpi-card"><div class="kpi-label"><span>Net Profit</span><b class="positive">↗ 18.6%</b></div><strong id="kpi-profit">$0</strong><small>vs. previous period</small><div class="sparkline" id="profit-spark"></div></article>
+          <article class="kpi-card"><div class="kpi-label"><span>Inventory Value</span><b class="positive">↗ 6.4%</b></div><strong id="kpi-inventory">$0</strong><small>across all warehouses</small><div class="sparkline" id="inventory-spark"></div></article>
+        </div>
+        <div class="chart-grid">
+          <section class="erp-panel revenue-panel"><div class="panel-heading"><div><h2>Financial performance</h2><p>Revenue, expenses, and profit over time</p></div><div class="chart-legend"><span><i class="revenue"></i>Revenue</span><span><i class="expense"></i>Expenses</span><span><i class="profit"></i>Profit</span></div></div><div class="bar-chart" id="financial-chart"></div></section>
+          <section class="erp-panel"><div class="panel-heading"><div><h2>Department activity</h2><p>Open records by module</p></div></div><div class="donut-layout"><div class="donut-chart" id="department-chart"><strong id="department-total">0</strong><span>Open records</span></div><div class="donut-legend" id="department-legend"></div></div></section>
+        </div>
+        <div class="bottom-grid">
+          <section class="erp-panel"><div class="panel-heading"><div><h2>Recent transactions</h2><p>Latest business activity</p></div><button data-module-link="finance">View all</button></div><div id="recent-transactions"></div></section>
+          <section class="erp-panel"><div class="panel-heading"><div><h2>Inventory alerts</h2><p>Items requiring attention</p></div><button data-module-link="inventory">View all</button></div><div id="inventory-alerts"></div></section>
+        </div>
+      </section>
+
+      <section id="finance-module" class="erp-module" hidden>
+        <div class="page-heading"><div><p class="eyebrow">FINANCE</p><h1>Financial management</h1><p>Revenue, expenses, and profitability.</p></div><button class="primary" data-add="transaction">+ Add Transaction</button></div>
+        <div class="module-summary" id="finance-summary"></div>
+        <section class="erp-panel"><div class="panel-heading"><div><h2>Transactions</h2><p>General ledger entries</p></div><input id="finance-search" type="search" placeholder="Search transactions"></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Account</th><th>Type</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="finance-table"></tbody></table></div></section>
+      </section>
+
+      <section id="hr-module" class="erp-module" hidden>
+        <div class="page-heading"><div><p class="eyebrow">HUMAN RESOURCES</p><h1>People management</h1><p>Employees, departments, and payroll.</p></div><button class="primary" data-add="employee">+ Add Employee</button></div>
+        <div class="module-summary" id="hr-summary"></div>
+        <section class="erp-panel"><div class="panel-heading"><div><h2>Employees</h2><p>Organization directory</p></div><input id="hr-search" type="search" placeholder="Search employees"></div><div class="table-wrap"><table><thead><tr><th>Employee</th><th>Department</th><th>Role</th><th>Salary</th><th>Status</th><th></th></tr></thead><tbody id="hr-table"></tbody></table></div></section>
+      </section>
+
+      <section id="sales-module" class="erp-module" hidden>
+        <div class="page-heading"><div><p class="eyebrow">SALES</p><h1>Sales management</h1><p>Customers, orders, and pipeline.</p></div><button class="primary" data-add="order">+ Add Order</button></div>
+        <div class="module-summary" id="sales-summary"></div>
+        <section class="erp-panel"><div class="panel-heading"><div><h2>Sales orders</h2><p>Customer order activity</p></div><input id="sales-search" type="search" placeholder="Search orders"></div><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="sales-table"></tbody></table></div></section>
+      </section>
+
+      <section id="inventory-module" class="erp-module" hidden>
+        <div class="page-heading"><div><p class="eyebrow">INVENTORY</p><h1>Inventory control</h1><p>Products, stock levels, and warehouse value.</p></div><button class="primary" data-add="product">+ Add Product</button></div>
+        <div class="module-summary" id="inventory-summary"></div>
+        <section class="erp-panel"><div class="panel-heading"><div><h2>Products</h2><p>Inventory catalog</p></div><input id="inventory-search" type="search" placeholder="Search inventory"></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Stock</th><th>Unit Cost</th><th>Value</th><th>Status</th><th></th></tr></thead><tbody id="inventory-table"></tbody></table></div></section>
+      </section>
+
+      <section id="reports-module" class="erp-module" hidden>
+        <div class="page-heading"><div><p class="eyebrow">REPORTS</p><h1>Business reports</h1><p>Download or review consolidated ERP data.</p></div></div>
+        <div class="report-grid">
+          <button data-report="finance">Finance Summary <span>Export CSV →</span></button>
+          <button data-report="hr">Employee Report <span>Export CSV →</span></button>
+          <button data-report="sales">Sales Report <span>Export CSV →</span></button>
+          <button data-report="inventory">Inventory Report <span>Export CSV →</span></button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="erp-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2 id="erp-dialog-title">Add Record</h2><form id="erp-form"></form></dialog>
+  <div id="erp-toast" role="status"></div>
+  <script src="erp.js"></script>
+</body>
+</html>
