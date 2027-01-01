@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicle Availability | DriveWell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="rental-calendar.css">
+</head>
+<body>
+  <header class="calendar-header">
+    <a class="calendar-brand" href="rental.html"><span>DW</span><strong>DriveWell</strong></a>
+    <a href="rental-dashboard.html">← Fleet operations</a>
+  </header>
+  <main class="calendar-page">
+    <section class="calendar-heading"><div><p class="eyebrow">FLEET AVAILABILITY</p><h1>Vehicle availability calendar</h1><p>Review reservation and maintenance blocks before confirming a rental.</p></div><label>Vehicle<select id="calendar-vehicle"></select></label></section>
+    <section class="calendar-summary">
+      <article><span>Available</span><strong id="calendar-available">0</strong></article>
+      <article><span>Reserved</span><strong id="calendar-reserved">0</strong></article>
+      <article><span>Maintenance</span><strong id="calendar-maintenance">0</strong></article>
+    </section>
+    <section class="calendar-panel">
+      <div class="calendar-toolbar"><button id="previous-month" type="button" aria-label="Previous month">‹</button><h2 id="calendar-month"></h2><button id="next-month" type="button" aria-label="Next month">›</button></div>
+      <div class="calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div id="availability-calendar" class="availability-calendar"></div>
+      <div class="calendar-legend"><span><i class="available"></i>Available</span><span><i class="reserved"></i>Reserved</span><span><i class="maintenance"></i>Maintenance</span></div>
+    </section>
+  </main>
+  <div id="calendar-toast" role="status"></div>
+  <script src="rental-calendar.js"></script>
+</body>
+</html>

@@ -35,6 +35,8 @@ function openVehicle(id){
 function submitRental(event,vehicle,pickup,returnDate){
   event.preventEventDefault();
   const days=Math.max(1,Math.round((new Date(returnDate)-new Date(pickup))/86400000));
+  const conflict=rentals.some(r=>r.vehicleId===vehicle.id&&pickup<=r.returnDate&&returnDate>=r.pickup);
+  if(conflict){showToast("This vehicle is unavailable for the selected dates.");return}
   const rental={id:`REN-${Date.now().toString().slice(-8)}`,vehicleId:vehicle.id,vehicleName:vehicle.name,location:filters.location||"New York",pickup,returnDate,days,total:vehicle.price*days,renter:$("#renter-name").value.trim(),email:$("#renter-email").value.trim(),status:"Confirmed",createdAt:new Date().toISOString()};
   rentals.unshift(rental);localStorage.setItem("drivewell-rentals",JSON.stringify(rentals));
   $("#rental-dialog").close();renderRentals();showToast("Vehicle reservation confirmed");
