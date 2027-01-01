@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maintenance Calendar | FleetOps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fleet-maintenance-calendar.css">
+</head>
+<body>
+  <header class="maintenance-header"><a class="maintenance-brand" href="fleet-management.html"><span>FM</span><div><strong>FleetOps</strong><small>Maintenance calendar</small></div></a><a href="fleet-management.html">← Fleet management</a></header>
+  <main class="maintenance-page">
+    <section class="maintenance-heading"><div><p class="eyebrow">MAINTENANCE SCHEDULE</p><h1>Service calendar</h1><p>Review scheduled maintenance and upcoming vehicle service.</p></div><button id="schedule-maintenance" type="button">+ Schedule maintenance</button></section>
+    <section class="maintenance-summary"><article><span>Scheduled</span><strong id="scheduled-count">0</strong></article><article><span>In progress</span><strong id="progress-count">0</strong></article><article><span>Completed</span><strong id="completed-count">0</strong></article></section>
+    <section class="maintenance-panel"><div class="maintenance-toolbar"><button id="previous-month" type="button">‹</button><h2 id="maintenance-month"></h2><button id="next-month" type="button">›</button></div><div class="maintenance-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div id="maintenance-calendar" class="maintenance-calendar"></div></section>
+  </main>
+  <dialog id="maintenance-calendar-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>Schedule maintenance</h2><form id="maintenance-calendar-form"><label>Vehicle<select id="maintenance-vehicle" required></select></label><label>Service<input id="maintenance-service" required></label><label>Service date<input id="maintenance-date" type="date" required></label><label>Status<select id="maintenance-status"><option>Scheduled</option><option>In progress</option><option>Completed</option></select></label><button type="submit">Save maintenance</button></form></dialog>
+  <div id="maintenance-toast" role="status"></div>
+  <script src="fleet-maintenance-calendar.js"></script>
+</body>
+</html>

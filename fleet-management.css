@@ -2,3 +2,4 @@
 
 .table-tools{display:flex;gap:10px}.table-tools select{padding:9px 11px;border:1px solid #aaa;border-radius:5px}
 .assignment-link{margin-left:8px;color:var(--blue);font-weight:700}
+.maintenance-link{margin-right:12px;color:var(--blue);font-weight:700;text-decoration:none}
