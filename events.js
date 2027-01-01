@@ -73,7 +73,7 @@ function submitBooking(event,e){
   };
   bookings.unshift(booking);
   localStorage.setItem("evently-bookings",JSON.stringify(bookings));
-  $("#event-dialog-content").innerHTML=`<div class="confirmation"><span>✓</span><h2>Booking confirmed!</h2><p>Your ${esc(type)} tickets for ${esc(e.title)} are confirmed.</p><p><strong>Booking reference:</strong> ${esc(booking.id)}</p><p>${quantity} ticket${quantity===1?"":"s"} · ${money(booking.total)}</p><button class="primary" id="confirmation-tickets" type="button">View My Tickets</button></div>`;
+  $("#event-dialog-content").innerHTML=`<div class="confirmation"><span>✓</span><h2>Demo booking confirmed!</h2><p>Your ${esc(type)} tickets for ${esc(e.title)} are confirmed in demo mode.</p><p><strong>Booking reference:</strong> ${esc(booking.id)}</p><p>${quantity} ticket${quantity===1?"":"s"} · ${money(booking.total)}</p><p>No real payment was collected.</p><button class="primary" id="confirmation-tickets" type="button">View My Tickets</button></div>`;
   $("#confirmation-tickets").addEventListener("click",()=>{
     $("#event-dialog").close();
     openTickets();
