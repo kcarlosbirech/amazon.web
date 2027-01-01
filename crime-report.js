@@ -27,6 +27,18 @@ function validateReport(){
     if(!name.value.trim()){setFieldError(name,"Enter your name.");valid=false}else setFieldError(name,"");
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){setFieldError(email,"Enter a valid email address.");valid=false}else setFieldError(email,"");
   }
+  function clearSensitiveField(field){
+    field.value="";
+    field.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){
+      const form=$("#crime-report-form");
+      if(form&&form.querySelector("#incident-description").value.length>0){
+        showToast("Privacy reminder: avoid entering real sensitive information.");
+      }
+    }
+  });
   if(!valid)$("#crime-report-form").querySelector(".invalid").focus();
   return valid;
 }
