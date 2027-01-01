@@ -33,6 +33,15 @@ const resources=[
   {id:"RES-5",title:"Citation Guide",category:"Research",description:"Review APA, MLA, Chicago, and other citation formats."},
   {id:"RES-6",title:"Tutoring Services",category:"Support",description:"Book individual or group tutoring for supported subjects."}
 ];
+const campusServices=[
+  {id:"CSVC-1",name:"Campus dining",category:"Dining",description:"View meal plans, dining hall hours, menus, and dietary information."},
+  {id:"CSVC-2",name:"Campus shuttle",category:"Transport",description:"Review shuttle routes, operating hours, and service alerts."},
+  {id:"CSVC-3",name:"Student health",category:"Health",description:"Schedule appointments and find health and wellness information."},
+  {id:"CSVC-4",name:"IT support",category:"Support",description:"Get help with student accounts, campus Wi-Fi, and university software."},
+  {id:"CSVC-5",name:"Counseling services",category:"Health",description:"Access confidential counseling and well-being support."},
+  {id:"CSVC-6",name:"Accessibility services",category:"Support",description:"Request accommodations and access campus accessibility resources."}
+];
+let campusCategory="all";
 let resourceCategory="all",resourceQuery="";
 let savedResources=[];
 try{savedResources=JSON.parse(localStorage.getItem("northbridge-saved-resources")||"[]");if(!Array.isArray(savedResources))savedResources=[]}catch{savedResources=[]}
@@ -115,7 +124,11 @@ function renderResources(){
   $("#resource-grid").innerHTML=filtered.map(r=>`<article class="resource-card"><h2>${esc(r.title)}</h2><p>${esc(r.description)}</p><div class="resource-card-footer"><span>${esc(r.category)}</span><button class="${savedResources.includes(r.id)?"saved":""}" data-save-resource="${r.id}" type="button" aria-label="${savedResources.includes(r.id)?"Remove saved resource":"Save resource"}">${savedResources.includes(r.id)?"★":"☆"}</button></div></article>`).join("");
   $("#resource-empty").hidden=filtered.length>0;
 }
-function render(){renderCourses();renderSchedule();renderRecords();renderFinance();renderDegree();renderPerformance();renderResources()}
+function renderCampusServices(){
+  const filtered=campusServices.filter(s=>campusCategory==="all"||s.category===campusCategory);
+  $("#campus-service-grid").innerHTML=filtered.map(s=>`<article class="campus-service-card"><h2>${esc(s.name)}</h2><p>${esc(s.description)}</p><div><span>${esc(s.category)}</span><button data-request-service="${s.id}">Request</button></div></article>`).join("");
+}
+function render(){renderCourses();renderSchedule();renderRecords();renderFinance();renderDegree();renderPerformance();renderResources();renderCampusServices()}
 document.querySelectorAll("[data-student-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.studentView)));
 document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
 $("#go-registration").addEventListener("click",()=>showView("registration"));
@@ -152,11 +165,16 @@ $("#payment-form").addEventListener("submit",event=>{
 $("#graduation-request").addEventListener("click",()=>showToast("Graduation review request submitted for demo processing."));
 $("#resource-search-form").addEventListener("submit",event=>{event.preventDefault();resourceQuery=$("#resource-search").value.trim().toLowerCase();renderResources()});
 document.querySelectorAll("[data-resource-category]").forEach(b=>b.addEventListener("click",()=>{resourceCategory=b.dataset.resourceCategory;document.querySelectorAll("[data-resource-category]").forEach(x=>x.classList.toggle("active",x===b));renderResources()}));
+document.querySelectorAll("[data-campus-category]").forEach(b=>b.addEventListener("click",()=>{campusCategory=b.dataset.campusCategory;document.querySelectorAll("[data-campus-category]").forEach(x=>x.classList.toggle("active",x===b));renderCampusServices()}));
 document.addEventListener("click",event=>{
   const save=event.target.closest("[data-save-resource]");
   if(!save)return;
   savedResources=savedResources.includes(save.dataset.saveResource)?savedResources.filter(id=>id!==save.dataset.saveResource):[...savedResources,save.dataset.saveResource];
   localStorage.setItem("northbridge-saved-resources",JSON.stringify(savedResources));
   renderResources();
+});
+document.addEventListener("click",event=>{
+  const request=event.target.closest("[data-request-service]");
+  if(request){showToast("Campus service request submitted for demo processing.");}
 });
 render();

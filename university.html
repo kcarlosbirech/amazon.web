@@ -12,7 +12,7 @@
 <body>
   <aside class="student-sidebar">
     <a class="student-brand" href="university.html"><span>U</span><div><strong>Northbridge University</strong><small>Student portal</small></div></a>
-    <nav><button class="active" data-student-view="dashboard">Dashboard</button><button data-student-view="registration">Course registration</button><button data-student-view="schedule">My schedule</button><button data-student-view="records">Academic records</button><button data-student-view="transcript">Transcript</button><button data-student-view="finance">Student finance</button><button data-student-view="degree">Degree audit</button><button data-student-view="performance">Attendance & grades</button><button data-student-view="resources">Library & resources</button></nav>
+    <nav><button class="active" data-student-view="dashboard">Dashboard</button><button data-student-view="registration">Course registration</button><button data-student-view="schedule">My schedule</button><button data-student-view="records">Academic records</button><button data-student-view="transcript">Transcript</button><button data-student-view="finance">Student finance</button><button data-student-view="degree">Degree audit</button><button data-student-view="performance">Attendance & grades</button><button data-student-view="resources">Library & resources</button><button data-student-view="campus">Campus services</button></nav>
     <div class="student-profile"><span>AM</span><div><strong id="student-profile-name">Alex Morgan</strong><small id="student-profile-id">Student ID: NB-2027-0142</small></div></div>
   </aside>
 
@@ -86,6 +86,14 @@
         <div class="resource-categories"><button class="active" data-resource-category="all">All resources</button><button data-resource-category="Digital">Digital</button><button data-resource-category="Research">Research</button><button data-resource-category="Study">Study</button><button data-resource-category="Support">Support</button></div>
         <div class="resource-grid" id="resource-grid"></div>
         <p id="resource-empty" hidden>No resources match your search.</p>
+      </section>
+
+      <section id="campus-view" class="student-view" hidden>
+        <div class="student-heading"><div><p class="eyebrow">CAMPUS LIFE</p><h1>Campus services</h1><p>Find dining, transportation, health, and student support services.</p></div></div>
+        <div class="campus-category-grid">
+          <button data-campus-category="all" class="active">All services</button><button data-campus-category="Dining">Dining</button><button data-campus-category="Transport">Transport</button><button data-campus-category="Health">Health</button><button data-campus-category="Support">Support</button>
+        </div>
+        <div class="campus-service-grid" id="campus-service-grid"></div>
       </section>
     </main>
   </div>
