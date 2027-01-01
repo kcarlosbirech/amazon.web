@@ -6,8 +6,8 @@ const seed={
     {id:"VEH-103",name:"Nissan X-Trail",plate:"FM-103",type:"SUV",odometer:67450,status:"Maintenance"}
   ],
   drivers:[
-    {id:"DRV-001",name:"Michael Johnson",license:"DL-548210",phone:"555-0101",vehicleId:"VEH-101",status:"Active"},
-    {id:"DRV-002",name:"Sarah Williams",license:"DL-782014",phone:"555-0102",vehicleId:"VEH-102",status:"Active"}
+    {id:"DRV-001",name:"Michael Johnson",license:"DL-548210",licenseExpiry:"2027-03-15",phone:"555-0101",vehicleId:"VEH-101",status:"Active"},
+    {id:"DRV-002",name:"Sarah Williams",license:"DL-782014",licenseExpiry:"2027-01-20",phone:"555-0102",vehicleId:"VEH-102",status:"Active"}
   ],
   maintenance:[
     {id:"MNT-1",vehicleId:"VEH-103",service:"Brake inspection",date:"2027-01-08",odometer:67450,cost:420,status:"In progress"},
@@ -55,7 +55,13 @@ function renderVehicles(){
   }).join("")||'<tr><td colspan="7">No vehicles found.</td></tr>';
 }
 function renderDrivers(){
-  $("#driver-table").innerHTML=data.drivers.map(d=>`<tr><td><strong>${esc(d.name)}</strong></td><td>${esc(d.license)}</td><td>${esc(d.phone)}</td><td>${esc(vehicleName(d.vehicleId))}</td><td><span class="status-badge">${esc(d.status)}</span></td><td><div class="table-actions"><button data-edit-driver="${d.id}">Edit</button></div></td></tr>`).join("")||'<tr><td colspan="6">No drivers found.</td></tr>';
+  const query=$("#driver-search").value.trim().toLowerCase();
+  $("#driver-table").innerHTML=data.drivers.filter(d=>`${d.name} ${d.license} ${d.phone}`.toLowerCase().includes(query)).map(d=>{
+    const expiry=d.licenseExpiry?new Date(`${d.licenseExpiry}T12:00:00`):null;
+    const days=expiry?Math.ceil((expiry-new Date())/86400000):null;
+    const alert=days!==null&&days<=30;
+    return `<tr><td><strong>${esc(d.name)}</strong></td><td>${esc(d.license)}</td><td>${esc(d.licenseExpiry||"Not set")} ${alert?'<span class="status-badge due">Expiring</span>':""}</td><td>${esc(d.phone)}</td><td>${esc(vehicleName(d.vehicleId))}</td><td><span class="status-badge">${esc(d.status)}</span></td><td><div class="table-actions"><button data-edit-driver="${d.id}">Edit</button></div></td></tr>`;
+  }).join("")||'<tr><td colspan="7">No drivers found.</td></tr>';
 }
 function renderMaintenance(){
   $("#maintenance-table").innerHTML=data.maintenance.map(m=>`<tr><td>${esc(vehicleName(m.vehicleId))}</td><td><strong>${esc(m.service)}</strong></td><td>${esc(m.date)}</td><td>${Number(m.odometer).toLocaleString()} km</td><td>${money(m.cost)}</td><td><span class="status-badge ${m.status==="In progress"?"due":""}">${esc(m.status)}</span></td></tr>`).join("")||'<tr><td colspan="6">No maintenance records.</td></tr>';
@@ -77,7 +83,7 @@ function openDialog(type,id=null){
   $("#fleet-dialog-title").textContent=`${item?"Edit":"Add"} ${type}`;
   let html="";
   if(type==="vehicle")html=field("name","Vehicle name",item?.name||"")+field("plate","License plate",item?.plate||"")+select("type","Vehicle type",[["Sedan","Sedan"],["SUV","SUV"],["Van","Van"],["Truck","Truck"]].map(x=>({value:x[0],label:x[1]})),item?.type||"Sedan")+field("odometer","Odometer",item?.odometer||"","number")+select("status","Status",[["Active","Active"],["Maintenance","Maintenance"],["Inactive","Inactive"]].map(x=>({value:x[0],label:x[1]})),item?.status||"Active");
-  if(type==="driver")html=field("name","Driver name",item?.name||"")+field("license","License number",item?.license||"")+field("phone","Phone",item?.phone||"","tel")+select("vehicleId","Assigned vehicle",data.vehicles.map(v=>({value:v.id,label:v.name})),item?.vehicleId||data.vehicles[0]?.id)+select("status","Status",[["Active","Active"],["Inactive","Inactive"]].map(x=>({value:x[0],label:x[1]})),item?.status||"Active");
+  if(type==="driver")html=field("name","Driver name",item?.name||"")+field("license","License number",item?.license||"")+field("licenseExpiry","License expiry",item?.licenseExpiry||"","date")+field("phone","Phone",item?.phone||"","tel")+select("vehicleId","Assigned vehicle",data.vehicles.map(v=>({value:v.id,label:v.name})),item?.vehicleId||data.vehicles[0]?.id)+select("status","Status",[["Active","Active"],["Inactive","Inactive"]].map(x=>({value:x[0],label:x[1]})),item?.status||"Active");
   if(type==="maintenance")html=select("vehicleId","Vehicle",data.vehicles.map(v=>({value:v.id,label:v.name})),item?.vehicleId||data.vehicles[0]?.id)+field("service","Service",item?.service||"")+field("date","Date",item?.date||"","date")+field("odometer","Odometer",item?.odometer||"","number")+field("cost","Cost",item?.cost||"","number")+select("status","Status",[["In progress","In progress"],["Completed","Completed"]].map(x=>({value:x[0],label:x[1]})),item?.status||"In progress");
   if(type==="fuel")html=select("vehicleId","Vehicle",data.vehicles.map(v=>({value:v.id,label:v.name})),item?.vehicleId||data.vehicles[0]?.id)+field("date","Date",item?.date||"","date")+field("liters","Liters",item?.liters||"","number")+field("cost","Cost",item?.cost||"","number")+field("odometer","Odometer",item?.odometer||"","number");
   if(type==="reminder")html=select("vehicleId","Vehicle",data.vehicles.map(v=>({value:v.id,label:v.name})),item?.vehicleId||data.vehicles[0]?.id)+field("service","Service",item?.service||"")+field("dueDate","Due date",item?.dueDate||"","date")+field("odometer","Due odometer",item?.odometer||"","number")+select("status","Status",[["Upcoming","Upcoming"],["Due","Due"],["Overdue","Overdue"]].map(x=>({value:x[0],label:x[1]})),item?.status||"Upcoming");
@@ -88,6 +94,7 @@ document.querySelectorAll("[data-fleet-view]").forEach(b=>b.addEventListener("cl
 $("#fleet-menu").addEventListener("click",()=>$(".fleet-sidebar").classList.toggle("open"));
 ["vehicle","driver","maintenance","fuel","reminder"].forEach(type=>document.querySelectorAll(`[id^="add-${type}"]`).forEach(b=>b.addEventListener("click",()=>openDialog(type))));
 $("#vehicle-search").addEventListener("input",renderVehicles);
+$("#driver-search").addEventListener("input",renderDrivers);
 $("#availability-filter").addEventListener("change",renderVehicles);
 $("#fleet-dialog").querySelector(".dialog-close").addEventListener("click",()=>$("#fleet-dialog").close());
 $("#fleet-form").addEventListener("submit",event=>{event.preventEventDefault();const values=Object.fromEntries(new FormData(event.target));const type=values.type,id=values.id;delete values.type;delete values.id;["odometer","cost","liters"].forEach(k=>{if(values[k]!==undefined)values[k]=Number(values[k])});const collection=type==="vehicle"?"vehicles":type==="driver"?"drivers":type==="maintenance"?"maintenance":type==="fuel"?"fuel":"reminders";if(!id)values.id=`${type.slice(0,3).toUpperCase()}-${Date.now()}`;const index=data[collection].findIndex(x=>x.id===id);if(index>=0)data[collection][index]=values;else data[collection].push(values);$("#fleet-dialog").close();save();showToast(`${type.charAt(0).toUpperCase()+type.slice(1)} saved`)});

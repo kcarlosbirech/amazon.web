@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver License Reminders | FleetOps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fleet-license-reminders.css">
+</head>
+<body>
+  <header class="license-header"><a class="license-brand" href="fleet-management.html"><span>FM</span><div><strong>FleetOps</strong><small>License reminders</small></div></a><a href="fleet-management.html">← Fleet management</a></header>
+  <main class="license-page">
+    <section class="license-heading"><div><p class="eyebrow">DRIVER COMPLIANCE</p><h1>License reminders</h1><p>Track license expirations and renewal readiness.</p></div><button id="export-license-reminders" type="button">Export reminders</button></section>
+    <section class="license-summary"><article><span>Expiring in 30 days</span><strong id="expiring-count">0</strong></article><article><span>Expiring in 90 days</span><strong id="warning-count">0</strong></article><article><span>Valid</span><strong id="valid-count">0</strong></article></section>
+    <section class="license-panel"><div class="panel-heading"><h2>Driver licenses</h2></div><div id="license-list"></div></section>
+  </main>
+  <div id="license-toast" role="status"></div>
+  <script src="fleet-license-reminders.js"></script>
+</body>
+</html>
