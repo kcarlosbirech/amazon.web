@@ -47,6 +47,9 @@
 @media(max-width:620px){.citizen-summary-grid{grid-template-columns:repeat(2,1fr)}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.government-alert{border-bottom:2px solid #d7b65f}
+dialog [aria-invalid="true"]{outline:2px solid #b42318}
 .service-card:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px #155eef22}
 .notification-item{padding:14px 0;display:flex;gap:12px;border-bottom:1px solid var(--line)}
 .notification-item:last-child{border:0}
