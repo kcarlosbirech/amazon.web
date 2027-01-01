@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="university.css">
+</head>
+<body>
+  <aside class="student-sidebar">
+    <a class="student-brand" href="university.html"><span>U</span><div><strong>Northbridge University</strong><small>Student portal</small></div></a>
+    <nav><button class="active" data-student-view="dashboard">Dashboard</button><button data-student-view="registration">Course registration</button><button data-student-view="schedule">My schedule</button><button data-student-view="records">Academic records</button><button data-student-view="transcript">Transcript</button></nav>
+    <div class="student-profile"><span>AM</span><div><strong id="student-profile-name">Alex Morgan</strong><small id="student-profile-id">Student ID: NB-2027-0142</small></div></div>
+  </aside>
+
+  <div class="student-shell">
+    <header class="student-topbar"><button id="student-menu" type="button" aria-label="Toggle navigation">☰</button><div><span>Student portal</span><b>/</b><strong id="student-view-title">Dashboard</strong></div><div><span id="student-term">Spring 2027</span><button id="student-signout" type="button">Sign out</button></div></header>
+    <main>
+      <section id="dashboard-view" class="student-view">
+        <div class="student-heading"><div><p class="eyebrow">STUDENT DASHBOARD</p><h1>Welcome back, Alex</h1><p>Review your courses, academic progress, and registration status.</p></div><button id="go-registration" type="button">Register for courses</button></div>
+        <div class="student-kpis"><article><span>Credits enrolled</span><strong id="dashboard-credits">0</strong><small>Current term</small></article><article><span>Cumulative GPA</span><strong id="dashboard-gpa">0.00</strong><small>Academic standing: Good</small></article><article><span>Courses completed</span><strong id="dashboard-courses">0</strong><small>Overall progress</small></article><article><span>Registration status</span><strong id="dashboard-status">Open</strong><small>Spring 2027</small></article></div>
+        <div class="student-grid"><section class="student-panel"><div class="panel-heading"><h2>Current schedule</h2><button data-view-link="schedule">View schedule</button></div><div id="dashboard-schedule"></div></section><section class="student-panel"><div class="panel-heading"><h2>Upcoming deadlines</h2></div><div class="deadline-list"><div><strong>Course registration</strong><span>Closes Jan 15</span></div><div><strong>Add/drop period</strong><span>Ends Jan 22</span></div><div><strong>Midterm grades</strong><span>Available Mar 12</span></div></div></section></div>
+      </section>
+
+      <section id="registration-view" class="student-view" hidden>
+        <div class="student-heading"><div><h1>Course registration</h1><p>Select courses for the Spring 2027 term.</p></div><button id="view-registration-summary" type="button">View my registration</button></div>
+        <div class="student-panel"><div class="panel-heading"><div><h2>Available courses</h2><p id="registration-count">0 credits selected</p></div><input id="course-search" type="search" placeholder="Search courses"></div><div class="table-wrap"><table><thead><tr><th>Course</th><th>Instructor</th><th>Schedule</th><th>Credits</th><th>Seats</th><th></th></tr></thead><tbody id="course-table"></tbody></table></div></div>
+      </section>
+
+      <section id="schedule-view" class="student-view" hidden>
+        <div class="student-heading"><div><h1>My schedule</h1><p>Courses registered for Spring 2027.</p></div><button id="download-schedule" type="button">Download schedule</button></div>
+        <section class="student-panel"><div class="table-wrap"><table><thead><tr><th>Course</th><th>Instructor</th><th>Schedule</th><th>Location</th><th>Credits</th><th></th></tr></thead><tbody id="schedule-table"></tbody></table></div></section>
+      </section>
+
+      <section id="records-view" class="student-view" hidden>
+        <div class="student-heading"><div><h1>Academic records</h1><p>Review completed courses and grades.</p></div></div>
+        <section class="student-panel"><div class="table-wrap"><table><thead><tr><th>Term</th><th>Course</th><th>Credits</th><th>Grade</th><th>Points</th></tr></thead><tbody id="records-table"></tbody></table></div></section>
+      </section>
+
+      <section id="transcript-view" class="student-view" hidden>
+        <div class="student-heading"><div><h1>Official transcript</h1><p>Academic summary and completed coursework.</p></div><button id="download-transcript" type="button">Download transcript</button></div>
+        <section class="transcript-panel"><div class="transcript-header"><div><h2>Northbridge University</h2><p>Official academic transcript</p></div><div><strong>Alex Morgan</strong><span>Student ID: NB-2027-0142</span></div></div><div id="transcript-summary"></div><div class="table-wrap"><table><thead><tr><th>Term</th><th>Course</th><th>Credits</th><th>Grade</th></tr></thead><tbody id="transcript-table"></tbody></table></div></section>
+      </section>
+    </main>
+  </div>
+  <dialog id="registration-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>Registration summary</h2><div id="registration-summary"></div></dialog>
+  <div id="student-toast" role="status"></div>
+  <script src="university.js"></script>
+</body>
+</html>
