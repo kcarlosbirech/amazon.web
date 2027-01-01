@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="school.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="school-brand" href="#"><span>SM</span><strong>School Manager</strong></a>
+    <nav>
+      <button class="nav-item active" data-view="dashboard">Dashboard</button>
+      <button class="nav-item" data-view="students">Students</button>
+      <button class="nav-item" data-view="teachers">Teachers</button>
+      <button class="nav-item" data-view="classes">Classes</button>
+      <button class="nav-item" data-view="attendance">Attendance</button>
+      <button class="nav-item" data-view="grades">Grades</button>
+      <button class="nav-item" data-view="fees">Fees</button>
+    </nav>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button id="menu-toggle" type="button" aria-label="Toggle navigation">☰</button>
+      <div><strong id="page-title">Dashboard</strong><small id="today-label"></small></div>
+      <div class="top-actions"><span id="school-year"></span><button id="export-data" type="button">Export</button><button id="import-data" type="button">Import</button><button id="reset-data" type="button">Reset demo</button></div>
+    </header>
+
+    <main id="app-main">
+      <section id="dashboard-view" class="view">
+        <div class="welcome-row">
+          <div><p class="eyebrow">SCHOOL OVERVIEW</p><h1>Good day, Administrator</h1><p>Here is what is happening in your school today.</p></div>
+          <button class="primary" type="button" data-add="student">+ Add Student</button>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>Total Students</span><strong id="stat-students">0</strong><small>Active enrollment</small></article>
+          <article class="stat-card"><span>Teachers</span><strong id="stat-teachers">0</strong><small>Staff members</small></article>
+          <article class="stat-card"><span>Classes</span><strong id="stat-classes">0</strong><small>Active classes</small></article>
+          <article class="stat-card"><span>Fees Collected</span><strong id="stat-fees">$0</strong><small>This academic year</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel"><div class="panel-heading"><h2>Recent Students</h2><button data-view-link="students">View all</button></div><div id="recent-students"></div></section>
+          <section class="panel"><div class="panel-heading"><h2>Attendance Today</h2><button data-view-link="attendance">Manage</button></div><div id="attendance-summary"></div></section>
+        </div>
+      </section>
+
+      <section id="students-view" class="view" hidden>
+        <div class="section-header"><div><h1>Students</h1><p>Manage student enrollment and records.</p></div><button class="primary" data-add="student">+ Add Student</button></div>
+        <div class="panel"><div class="table-tools"><input id="student-search" type="search" placeholder="Search students"><select id="student-class-filter"><option value="">All classes</option></select></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Student ID</th><th>Class</th><th>Guardian</th><th>Status</th><th></th></tr></thead><tbody id="students-table"></tbody></table></div></div>
+      </section>
+
+      <section id="teachers-view" class="view" hidden>
+        <div class="section-header"><div><h1>Teachers</h1><p>Manage teaching staff.</p></div><button class="primary" data-add="teacher">+ Add Teacher</button></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Teacher ID</th><th>Subject</th><th>Email</th><th></th></tr></thead><tbody id="teachers-table"></tbody></table></div></div>
+      </section>
+
+      <section id="classes-view" class="view" hidden>
+        <div class="section-header"><div><h1>Classes</h1><p>Organize class groups and assigned teachers.</p></div><button class="primary" data-add="class">+ Add Class</button></div>
+        <div class="card-grid" id="classes-grid"></div>
+      </section>
+
+      <section id="attendance-view" class="view" hidden>
+        <div class="section-header"><div><h1>Attendance</h1><p>Record daily student attendance.</p></div><label>Date<input id="attendance-date" type="date"></label></div>
+        <div class="panel"><div class="table-tools"><select id="attendance-class"><option value="">Select a class</option></select><button class="primary" id="save-attendance">Save Attendance</button></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Status</th><th>Notes</th></tr></thead><tbody id="attendance-table"></tbody></table></div></div>
+      </section>
+
+      <section id="grades-view" class="view" hidden>
+        <div class="section-header"><div><h1>Grades</h1><p>Record and review student assessment results.</p></div><button class="primary" data-add="grade">+ Add Grade</button></div>
+        <div class="panel"><div class="table-tools"><select id="grade-class-filter"><option value="">All classes</option></select></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Subject</th><th>Assessment</th><th>Score</th><th>Grade</th><th></th></tr></thead><tbody id="grades-table"></tbody></table></div></div>
+      </section>
+
+      <section id="fees-view" class="view" hidden>
+        <div class="section-header"><div><h1>Fee Management</h1><p>Track tuition payments and balances.</p></div><button class="primary" data-add="fee">+ Record Payment</button></div>
+        <div class="fee-summary"><article><span>Total Due</span><strong id="fee-due">$0</strong></article><article><span>Collected</span><strong id="fee-paid">$0</strong></article><article><span>Outstanding</span><strong id="fee-outstanding">$0</strong></article></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Term</th><th>Amount</th><th>Paid</th><th>Status</th><th></th></tr></thead><tbody id="fees-table"></tbody></table></div></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="record-dialog">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <h2 id="dialog-title">Add Record</h2>
+    <form id="record-form"></form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <input id="import-file" type="file" accept="application/json" hidden>
+  <script src="school.js"></script>
+</body>
+</html>
