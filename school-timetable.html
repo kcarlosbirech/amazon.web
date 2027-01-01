@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timetable and Scheduling | Northfield Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="school-timetable.css">
+</head>
+<body>
+  <header class="timetable-header"><a class="timetable-brand" href="school-portals.html"><span>NA</span><div><strong>Northfield Academy</strong><small>Timetable and scheduling</small></div></a><a href="school-portals.html">← School portals</a></header>
+  <main class="timetable-page">
+    <section class="timetable-heading"><div><p class="eyebrow">WEEKLY SCHEDULE</p><h1>School timetable</h1><p>Review class periods, rooms, teachers, and schedule conflicts.</p></div><div><select id="schedule-role"><option value="Student">Student schedule</option><option value="Teacher">Teacher schedule</option><option value="Administrator">School schedule</option></select><button id="schedule-export" type="button">Export timetable</button></div></section>
+    <section class="timetable-summary"><article><span>Periods</span><strong id="period-count">25</strong></article><article><span>Classes</span><strong id="class-count">6</strong></article><article><span>Schedule conflicts</span><strong id="conflict-count">0</strong></article></section>
+    <section class="timetable-panel"><div class="timetable-toolbar"><button id="previous-week" type="button">‹</button><h2 id="week-label"></h2><button id="next-week" type="button">›</button></div><div class="timetable-grid" id="timetable-grid"></div></section>
+  </main>
+  <dialog id="period-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="period-detail"></div></dialog>
+  <div id="timetable-toast" role="status"></div>
+  <script src="school-timetable.js"></script>
+</body>
+</html>
