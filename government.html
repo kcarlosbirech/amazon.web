@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Services Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="government.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="government-alert"><strong>Service notice:</strong> This is a demonstration portal. Do not enter real personal or sensitive information.</div>
+  <header class="government-header">
+    <a class="government-brand" href="government.html"><span>NS</span><div><strong>National Services</strong><small>Government portal</small></div></a>
+    <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#track">Track application</a><a href="#help">Help</a></nav>
+    <button id="government-signin" type="button">Sign in</button>
+  </header>
+
+  <main id="main-content">
+    <section class="government-hero">
+      <div><p class="eyebrow">PUBLIC SERVICES</p><h1>Government services,<br>made simple.</h1><p>Find services, submit applications, and track your requests in one secure place.</p></div>
+      <form id="service-search-form" role="search"><label for="service-search">What can we help you with?</label><div><input id="service-search" type="search" placeholder="Search services, documents, or applications"><button type="submit">Search</button></div></form>
+    </section>
+
+    <section class="government-section" id="services">
+      <div class="section-heading"><div><p class="eyebrow">SERVICE DIRECTORY</p><h2>Popular services</h2></div><button id="view-all-services" type="button">View all services</button></div>
+      <div class="service-grid" id="service-grid"></div>
+      <p id="no-services" hidden>No services match your search.</p>
+    </section>
+
+    <section class="government-section tracking-section" id="track">
+      <div><p class="eyebrow">APPLICATION TRACKING</p><h2>Track your application</h2><p>Enter your application reference and registered email to view progress.</p></div>
+      <form id="tracking-form"><label>Application reference<input id="tracking-reference" placeholder="NS-2027-000001" required></label><label>Email address<input id="tracking-email" type="email" placeholder="you@example.com" required></label><button type="submit">Track application</button></form>
+      <div id="tracking-result" hidden></div>
+    </section>
+
+    <section class="government-section" id="help">
+      <div class="section-heading"><div><p class="eyebrow">SUPPORT</p><h2>How can we help?</h2></div></div>
+      <div class="help-grid"><article><h3>Application guidance</h3><p>Learn what documents and information you need before applying.</p><button data-help="guidance">Read guidance</button></article><article><h3>Accessibility</h3><p>Find support for language, disability, and accessible service access.</p><button data-help="accessibility">View support</button></article><article><h3>Contact support</h3><p>Get help with a service or existing application.</p><button data-help="contact">Contact us</button></article></div>
+    </section>
+  </main>
+
+  <footer><div><strong>National Services</strong><p>Demonstration government service portal.</p></div><nav><a href="#">Privacy</a><a href="#">Accessibility</a><a href="#">Terms</a></nav><small>© 2027 National Services demo</small></footer>
+
+  <dialog id="application-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="application-content"></div></dialog>
+  <dialog id="signin-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>Sign in</h2><form id="signin-form"><label>Email address<input type="email" required></label><label>Password<input type="password" minlength="6" required></label><button type="submit">Continue</button></form></dialog>
+  <div id="government-toast" role="status"></div>
+  <script src="government.js"></script>
+</body>
+</html>
