@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidence Management | SafeReport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="crime-evidence.css">
+</head>
+<body>
+  <header class="evidence-header">
+    <a class="evidence-brand" href="crime-cases.html"><span>SR</span><div><strong>SafeReport</strong><small>Evidence management</small></div></a>
+    <a href="crime-cases.html">← Case management</a>
+  </header>
+  <main class="evidence-page">
+    <section class="evidence-heading"><div><p class="eyebrow">RESTRICTED DEMO</p><h1>Evidence management</h1><p>Record evidence metadata and custody history. Do not upload real sensitive evidence.</p></div><button id="upload-evidence" type="button">+ Add evidence</button></section>
+    <section class="evidence-summary">
+      <article><span>Total evidence</span><strong id="evidence-total">0</strong></article>
+      <article><span>Awaiting review</span><strong id="evidence-review">0</strong></article>
+      <article><span>In custody</span><strong id="evidence-custody">0</strong></article>
+      <article><span>Released</span><strong id="evidence-released">0</strong></article>
+    </section>
+    <section class="evidence-panel"><div class="evidence-panel-heading"><div><h2>Evidence register</h2><p>Case-linked evidence and chain-of-custody records.</p></div><input id="evidence-search" type="search" placeholder="Search evidence"></div><div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Case</th><th>Description</th><th>Type</th><th>Status</th><th>Uploaded</th><th></th></tr></thead><tbody id="evidence-table"></tbody></table></div></section>
+  </main>
+
+  <dialog id="evidence-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2 id="evidence-dialog-title">Add evidence</h2><form id="evidence-form"><label>Case reference<select id="evidence-case" required></select></label><label>Description<input id="evidence-description" required placeholder="Brief evidence description"></label><label>Evidence type<select id="evidence-type" required><option>Document</option><option>Image</option><option>Video</option><option>Audio</option><option>Physical item</option><option>Digital file</option></select></label><label>Demo file<input id="evidence-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.mp4,.mp3" required></label><p class="upload-warning">Demo only. Do not upload real evidence or sensitive files.</p><button type="submit">Register evidence</button></form></dialog>
+  <dialog id="custody-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="custody-content"></div></dialog>
+  <div id="evidence-toast" role="status"></div>
+  <script src="crime-evidence.js"></script>
+</body>
+</html>
