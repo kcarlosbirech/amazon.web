@@ -55,3 +55,37 @@
 .notification-item small{margin-top:4px;color:var(--muted)}
 .form-actions{display:flex;gap:10px}
 .form-actions button:first-child{background:#fff;border:1px solid var(--blue);color:var(--blue)}
+
+.field-error{display:block;margin-top:5px;color:#b42318;font-size:12px;font-weight:600}
+.invalid-field{border-color:#b42318!important;background:#fff8f7}
+.application-summary{margin:18px 0;padding:16px;background:#f4f7fb;border:1px solid var(--line);border-radius:7px}
+.application-summary h3{margin:0 0 12px}
+.application-summary dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.application-summary dt{color:var(--muted);font-size:11px;text-transform:uppercase}
+.application-summary dd{margin:3px 0 0;font-weight:700}
+@media(max-width:520px){.application-summary dl{grid-template-columns:1fr}}
+
+.application-confirmation{text-align:center;padding:20px}
+.confirmation-icon{width:64px;height:64px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:#e5f6ef;color:var(--green);font-size:36px}
+.application-confirmation button{margin-top:18px;padding:11px 18px;border:0;border-radius:5px;background:var(--blue);color:#fff;font-weight:700}
+
+.document-checklist{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:7px}
+.document-checklist h3{margin:0 0 12px}
+.document-checklist-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.document-checklist-item:last-child{border:0}
+.document-checklist-item strong,.document-checklist-item small{display:block}
+.document-checklist-item small{margin-top:3px;color:var(--muted)}
+.document-status{color:var(--amber);font-weight:700}
+.document-status.complete{color:var(--green)}
+
+.draft-section{padding:28px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.draft-card{padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line)}
+.draft-card:last-child{border:0}
+.draft-card h3,.draft-card p{margin:0}
+.draft-card p{margin-top:5px;color:var(--muted);font-size:12px}
+.draft-actions{display:flex;gap:8px}
+.draft-actions button{padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:#fff;font-weight:600}
+.draft-actions .resume-draft{border-color:var(--blue);color:var(--blue)}
+
+.completion-indicator{grid-column:1/-1;margin:2px 0 0;padding:10px;border-radius:5px;background:#eef5ff;color:var(--blue);font-weight:700}
+.application-form [required]{scroll-margin-top:90px}

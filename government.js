@@ -37,7 +37,7 @@ function renderServices(query=""){
 }
 function openApplication(id){
   selectedService=services.find(s=>s.id===id);
-  $("#application-content").innerHTML=`<p class="eyebrow">SERVICE DETAILS</p><h2>${esc(selectedService.name)}</h2><p>${esc(selectedService.description)}</p><dl class="application-facts"><div><dt>Application fee</dt><dd>${esc(selectedService.fee)}</dd></div><div><dt>Processing time</dt><dd>${esc(selectedService.processing)}</dd></div><div><dt>Eligibility</dt><dd>${esc(selectedService.eligibility)}</dd></div></dl><h3>Before you apply</h3><ul class="requirements-list"><li>${esc(selectedService.requirements)}</li><li>Confirm all names and dates match your supporting documents.</li><li>Have a valid email address for application updates.</li></ul><h3>Application steps</h3><ol class="application-steps"><li>Review eligibility and requirements.</li><li>Complete the application form.</li><li>Submit and save your reference number.</li></ol><form id="application-form" class="application-form"><label>Full name<input name="name" autocomplete="name" required></label><label>Email address<input name="email" type="email" autocomplete="email" required></label><label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label><label>Application type<select name="applicationType"><option>New application</option><option>Renewal</option><option>Replacement</option></select></label><label class="full">Supporting document<input name="document" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label><p class="full document-help">Demo only: PDF, JPG, or PNG. Maximum 5 MB.</p><label class="full">Additional information<textarea name="details" placeholder="Provide only demo information"></textarea></label><p class="full"><strong>Demo notice:</strong> No real information is submitted.</p><div class="form-actions full"><button id="save-draft" type="button">Save draft</button><button type="submit">Submit demo application</button></div></form>`;
+  $("#application-content").innerHTML=`<p class="eyebrow">SERVICE DETAILS</p><h2>${esc(selectedService.name)}</h2><p>${esc(selectedService.description)}</p><dl class="application-facts"><div><dt>Application fee</dt><dd>${esc(selectedService.fee)}</dd></div><div><dt>Processing time</dt><dd>${esc(selectedService.processing)}</dd></div><div><dt>Eligibility</dt><dd>${esc(selectedService.eligibility)}</dd></div></dl><h3>Before you apply</h3><ul class="requirements-list"><li>${esc(selectedService.requirements)}</li><li>Confirm all names and dates match your supporting documents.</li><li>Have a valid email address for application updates.</li></ul><h3>Application steps</h3><ol class="application-steps"><li>Review eligibility and requirements.</li><li>Complete the application form.</li><li>Submit and save your reference number.</li></ol><form id="application-form" class="application-form"><label>Full name<input name="name" autocomplete="name" required></label><label>Email address<input name="email" type="email" autocomplete="email" required></label><label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label><label>Application type<select name="applicationType"><option>New application</option><option>Renewal</option><option>Replacement</option></select></label><label class="full">Supporting document<input name="document" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label><p class="full document-help">Demo only: PDF, JPG, or PNG. Maximum 5 MB.</p><div id="document-checklist" class="document-checklist full"><h3>Document checklist</h3><div class="document-checklist-item"><div><strong>Supporting identification</strong><small class="document-name">No document selected</small></div><span class="document-status">Required</span></div></div><label class="full">Additional information<textarea name="details" placeholder="Provide only demo information"></textarea></label><p class="full"><strong>Demo notice:</strong> No real information is submitted.</p><div class="form-actions full"><button id="save-draft" type="button">Save draft</button><button type="submit">Submit demo application</button></div></form>`;
   const draft=applicationDrafts.find(d=>d.serviceId===selectedService.id);
   if(draft){
     Object.keys(draft.values||{}).forEach(key=>{
@@ -45,9 +45,55 @@ function openApplication(id){
     });
   }
   $("#application-form").addEventListener("submit",submitApplication);
+  $("#application-form").addEventListener("input",updateApplicationSummary);
   $("#save-draft").addEventListener("click",saveApplicationDraft);
-  $("#application-form").elements.document.addEventListener("change",validateDocument);
+  $("#application-form").elements.document.addEventListener("change",event=>{validateDocument(event);updateDocumentChecklist()});
   $("#application-dialog").showModal();
+  updateApplicationSummary();
+  updateDocumentChecklist();
+}
+function updateDocumentChecklist(){
+  const checklist=$("#document-checklist");
+  const file=$("#application-form")?.elements.document.files[0];
+  if(!checklist)return;
+  const status=checklist.querySelector(".document-status");
+  status.textContent=file?"Ready":"Required";
+  status.classList.toggle("complete",Boolean(file));
+  const name=checklist.querySelector(".document-name");
+  name.textContent=file?file.name:"No document selected";
+  updateCompletionIndicator();
+}
+function updateApplicationSummary(){
+  const form=$("#application-form");
+  if(!form)return;
+  const name=form.elements.name.value.trim();
+  const email=form.elements.email.value.trim();
+  const type=form.elements.applicationType.value;
+  const existing=form.querySelector(".application-summary");
+  if(existing)existing.remove();
+  if(!name&&!email)return;
+  const summary=document.createElement("section");
+  summary.className="application-summary";
+  summary.innerHTML=`<h3>Review summary</h3><dl><div><dt>Applicant</dt><dd>${esc(name||"Not entered")}</dd></div><div><dt>Email</dt><dd>${esc(email||"Not entered")}</dd></div><div><dt>Application type</dt><dd>${esc(type)}</dd></div><div><dt>Service</dt><dd>${esc(selectedService.name)}</dd></div></dl>`;
+  form.insertBefore(summary,form.querySelector(".form-actions"));
+  updateCompletionIndicator();
+}
+function updateCompletionIndicator(){
+  const form=$("#application-form");
+  if(!form)return;
+  let indicator=form.querySelector(".completion-indicator");
+  if(!indicator){
+    indicator=document.createElement("p");
+    indicator.className="completion-indicator";
+    form.insertBefore(indicator,form.querySelector(".form-actions"));
+  }
+  const requiredFields=["name","email","phone","document"];
+  const complete=requiredFields.filter(name=>{
+    if(name==="document")return form.elements[name].files.length>0;
+    return form.elements[name].value.trim().length>0;
+  }).length;
+  indicator.textContent=`Form completion: ${complete} of ${requiredFields.length} required items ready`;
+  indicator.setAttribute("aria-live","polite");
 }
 function validateDocument(event){
   const file=event.target.files[0];
@@ -66,10 +112,12 @@ function validateDocument(event){
     applicationDrafts.unshift(draft);
     localStorage.setItem("national-service-drafts",JSON.stringify(applicationDrafts));
     showToast("Application draft saved");
+    renderDrafts();
   }
 }
 function submitApplication(event){
   event.preventEventDefault();
+  if(!validateApplicationForm())return;
   const values=Object.fromEntries(new FormData(event.target));
   const reference=`NS-2027-${String(Date.now()).slice(-6)}`;
   const application={reference,serviceId:selectedService.id,serviceName:selectedService.name,status:"Submitted",submittedAt:new Date().toISOString(),email:values.email,name:values.name};
@@ -79,11 +127,46 @@ function submitApplication(event){
   localStorage.setItem("national-service-notifications",JSON.stringify(governmentNotifications));
   applicationDrafts=applicationDrafts.filter(d=>d.serviceId!==selectedService.id);
   localStorage.setItem("national-service-drafts",JSON.stringify(applicationDrafts));
-  $("#application-dialog").close();
+  renderDrafts();
   showToast(`Application submitted: ${reference}`);
   renderApplicationHistory();
   renderNotifications();
   renderCitizenSummary();
+  showApplicationConfirmation(application);
+}
+function showApplicationConfirmation(application){
+  $("#application-content").innerHTML=`<div class="application-confirmation"><div class="confirmation-icon">✓</div><p class="eyebrow">APPLICATION RECEIVED</p><h2>Thank you, ${esc(application.name)}</h2><p>Your demo application for ${esc(application.serviceName)} has been submitted.</p><p><strong>Reference:</strong> ${esc(application.reference)}</p><p>Save this reference to track progress.</p><button id="confirmation-close" type="button">Close</button></div>`;
+  $("#confirmation-close").addEventListener("click",()=>$("#application-dialog").close());
+  $("#application-dialog").showModal();
+}
+function validateApplicationForm(){
+  const form=$("#application-form");
+  form.querySelectorAll(".field-error").forEach(el=>el.remove());
+  form.querySelectorAll(".invalid-field").forEach(el=>el.classList.remove("invalid-field"));
+  let valid=true;
+  const rules=[
+    {name:"name",test:v=>v.trim().length>=2,message:"Enter your full name."},
+    {name:"email",test:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),message:"Enter a valid email address."},
+    {name:"phone",test:v=>v.replace(/\D/g,"").length>=7,message:"Enter a valid phone number."},
+    {name:"document",test:()=>form.elements.document.files.length>0,message:"Attach a supporting document."}
+  ];
+  rules.forEach(rule=>{
+    const field=form.elements[rule.name];
+    const value=field.value||"";
+    if(!rule.test(value)){
+      field.classList.add("invalid-field");
+      field.setAttribute("aria-invalid","true");
+      const error=document.createElement("span");
+      error.className="field-error";
+      error.textContent=rule.message;
+      field.parentElement.appendChild(error);
+      valid=false;
+    }else{
+      field.removeAttribute("aria-invalid");
+    }
+  });
+  if(!valid)form.querySelector(".invalid-field").focus();
+  return valid;
 }
 function renderNotifications(){
   $("#notification-list").innerHTML=governmentNotifications.length?governmentNotifications.map(n=>`
@@ -91,6 +174,14 @@ function renderNotifications(){
       <div><strong>${esc(n.title)}</strong><small>${esc(n.message)} · ${new Date(n.createdAt).toLocaleString()}</small></div>
     </article>
   `).join(""):'<p>No notifications yet.</p>';
+}
+function renderDrafts(){
+  $("#draft-list").innerHTML=applicationDrafts.length?applicationDrafts.map(d=>`
+    <article class="draft-card">
+      <div><h3>${esc(d.serviceName)}</h3><p>Saved ${new Date(d.savedAt).toLocaleString()}</p></div>
+      <div class="draft-actions"><button class="resume-draft" type="button" data-draft="${d.serviceId}">Resume</button><button type="button" data-delete-draft="${d.serviceId}">Delete</button></div>
+    </article>
+  `).join(""):'<p>No application drafts saved.</p>';
 }
 function renderCitizenSummary(){
   const signedIn=sessionStorage.getItem("national-service-demo-signed-in")==="true";
@@ -158,6 +249,18 @@ renderServices();
 renderApplicationHistory();
 renderNotifications();
 renderCitizenSummary();
+renderDrafts();
+$("#draft-list").addEventListener("click",event=>{
+  const resume=event.target.closest("[data-draft]");
+  const remove=event.target.closest("[data-delete-draft]");
+  if(resume)openApplication(resume.dataset.draft);
+  if(remove){
+    applicationDrafts=applicationDrafts.filter(d=>d.serviceId!==remove.dataset.deleteDraft);
+    localStorage.setItem("national-service-drafts",JSON.stringify(applicationDrafts));
+    renderDrafts();
+    renderCitizenSummary();
+  }
+});
 $("#mark-notifications-read").addEventListener("click",()=>{
   governmentNotifications=governmentNotifications.map(n=>({...n,read:true}));
   localStorage.setItem("national-service-notifications",JSON.stringify(governmentNotifications));
