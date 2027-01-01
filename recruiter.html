@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recruiter Applicant Tracking | HirePath</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="recruiter.css">
+</head>
+<body>
+  <aside class="recruiter-sidebar">
+    <a class="recruiter-brand" href="jobs.html"><span>H</span><div><strong>HirePath</strong><small>Recruiter workspace</small></div></a>
+    <nav><button class="active" data-recruiter-view="pipeline">Pipeline</button><button data-recruiter-view="all">All applicants</button><button data-recruiter-view="interviews">Interviews</button><button data-recruiter-view="offers">Offers</button></nav>
+    <div class="recruiter-profile"><span>RC</span><div><strong>Recruiting Coordinator</strong><small>Demo recruiter</small></div></div>
+  </aside>
+  <div class="recruiter-shell">
+    <header class="recruiter-topbar"><button id="recruiter-menu" type="button" aria-label="Toggle navigation">☰</button><div><span>Recruiter</span><b>/</b><strong id="recruiter-view-title">Pipeline</strong></div><div><a href="jobs.html">Candidate site</a><button id="export-applicants" type="button">Export CSV</button></div></header>
+    <main>
+      <section class="recruiter-heading"><div><p class="eyebrow">APPLICANT TRACKING</p><h1>Candidate pipeline</h1><p>Review applicants and move candidates through the hiring process.</p></div></section>
+      <section class="recruiter-metrics"><article><span>New applicants</span><strong id="metric-new">0</strong></article><article><span>In review</span><strong id="metric-review">0</strong></article><article><span>Interviewing</span><strong id="metric-interview">0</strong></article><article><span>Offers</span><strong id="metric-offers">0</strong></article></section>
+      <section class="recruiter-panel"><div class="panel-heading"><div><h2 id="applicant-list-title">Applicant pipeline</h2><p>Candidate applications and hiring status</p></div><div class="recruiter-filters"><input id="applicant-search" type="search" placeholder="Search candidate or role"><select id="applicant-status-filter"><option value="">All statuses</option><option>Submitted</option><option>In review</option><option>Interviewing</option><option>Offer</option><option>Rejected</option></select></div></div><div class="table-wrap"><table><thead><tr><th>Candidate</th><th>Role</th><th>Company</th><th>Applied</th><th>Status</th><th></th></tr></thead><tbody id="applicant-table"></tbody></table></div></section>
+    </main>
+  </div>
+  <dialog id="applicant-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="applicant-detail"></div></dialog>
+  <div id="recruiter-toast" role="status"></div>
+  <script src="recruiter.js"></script>
+</body>
+</html>
