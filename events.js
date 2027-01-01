@@ -136,6 +136,7 @@ $("#close-tickets").addEventListener("click",closeTickets);
 $("#event-overlay").addEventListener("click",closeTickets);
 $("#header-tickets").addEventListener("click",openTickets);
 $("#banner-tickets").addEventListener("click",openTickets);
+$("#organizer-button").addEventListener("click",()=>window.location.href="organizer.html");
 $("#event-dialog").querySelector(".dialog-close").addEventListener("click",()=>$("#event-dialog").close());
 
 document.addEventListener("keydown",event=>{

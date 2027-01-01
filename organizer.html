@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizer Dashboard | Evently</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="organizer.css">
+</head>
+<body>
+  <aside class="organizer-sidebar">
+    <a class="organizer-brand" href="events.html"><span>e</span><strong>Evently</strong></a>
+    <nav>
+      <button class="active" data-view="overview">▦ <span>Overview</span></button>
+      <button data-view="events">▤ <span>Events</span></button>
+      <button data-view="orders">↗ <span>Orders</span></button>
+      <button data-view="attendees">♙ <span>Attendees</span></button>
+      <button data-view="payouts">◫ <span>Payouts</span></button>
+    </nav>
+    <div class="organizer-profile"><span>EO</span><div><strong>Event Organizer</strong><small>Organizer account</small></div></div>
+  </aside>
+
+  <div class="organizer-shell">
+    <header class="organizer-topbar">
+      <button id="organizer-menu" type="button" aria-label="Toggle navigation">☰</button>
+      <div><span>Organizer</span><b>/</b><strong id="organizer-view-title">Overview</strong></div>
+      <div class="topbar-actions"><button id="view-public" type="button">View public site</button><button id="create-event" type="button" class="primary">+ Create event</button></div>
+    </header>
+
+    <main>
+      <section id="overview-view" class="organizer-view">
+        <div class="page-heading"><div><p class="eyebrow">ORGANIZER OVERVIEW</p><h1>Welcome back</h1><p>Track event performance and manage upcoming experiences.</p></div><select id="organizer-period"><option>This month</option><option>This quarter</option><option>This year</option></select></div>
+        <div class="organizer-kpis">
+          <article><span>Gross revenue</span><strong id="gross-revenue">$0</strong><small class="positive">↗ 14.2% this period</small></article>
+          <article><span>Tickets sold</span><strong id="tickets-sold">0</strong><small class="positive">↗ 8.6% this period</small></article>
+          <article><span>Orders</span><strong id="orders-count">0</strong><small>Across all events</small></article>
+          <article><span>Attendance</span><strong id="attendance-rate">0%</strong><small>Average check-in rate</small></article>
+        </div>
+        <div class="organizer-charts">
+          <section class="organizer-panel"><div class="panel-heading"><div><h2>Ticket sales</h2><p>Sales over the selected period</p></div></div><div class="sales-chart" id="sales-chart"></div></section>
+          <section class="organizer-panel"><div class="panel-heading"><div><h2>Sales by event</h2><p>Revenue distribution</p></div></div><div id="event-performance"></div></section>
+        </div>
+        <section class="organizer-panel"><div class="panel-heading"><div><h2>Upcoming events</h2><p>Events scheduled to go live</p></div><button data-view-link="events">View all</button></div><div id="upcoming-events"></div></section>
+      </section>
+
+      <section id="events-view" class="organizer-view" hidden>
+        <div class="page-heading"><div><h1>Events</h1><p>Create and manage your event portfolio.</p></div><button id="create-event-secondary" class="primary" type="button">+ Create event</button></div>
+        <div class="organizer-panel"><div class="panel-heading"><div><h2>Your events</h2><p>Manage details, status, and ticket inventory</p></div><input id="event-search" type="search" placeholder="Search events"></div><div class="table-wrap"><table><thead><tr><th>Event</th><th>Date</th><th>Venue</th><th>Sold</th><th>Revenue</th><th>Status</th><th></th></tr></thead><tbody id="organizer-events-table"></tbody></table></div></div>
+      </section>
+
+      <section id="orders-view" class="organizer-view" hidden>
+        <div class="page-heading"><div><h1>Orders</h1><p>Review ticket orders and payment status.</p></div></div>
+        <div class="organizer-panel"><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Event</th><th>Date</th><th>Tickets</th><th>Total</th><th>Status</th></tr></thead><tbody id="organizer-orders-table"></tbody></table></div></div>
+      </section>
+
+      <section id="attendees-view" class="organizer-view" hidden>
+        <div class="page-heading"><div><h1>Attendees</h1><p>Review attendee registrations and ticket status.</p></div><button id="export-attendees" type="button">Export CSV</button></div>
+        <div class="organizer-panel"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Event</th><th>Tickets</th><th>Check-in</th></tr></thead><tbody id="attendees-table"></tbody></table></div></div>
+      </section>
+
+      <section id="payouts-view" class="organizer-view" hidden>
+        <div class="page-heading"><div><h1>Payouts</h1><p>Track earnings, fees, refunds, and scheduled payouts.</p></div></div>
+        <div class="payout-summary"><article><span>Available balance</span><strong id="available-payout">$0</strong></article><article><span>Pending payout</span><strong id="pending-payout">$0</strong></article><article><span>Fees and refunds</span><strong id="payout-deductions">$0</strong></article></div>
+        <div class="organizer-panel"><div class="table-wrap"><table><thead><tr><th>Payout</th><th>Period</th><th>Amount</th><th>Status</th></tr></thead><tbody id="payout-table"></tbody></table></div></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="organizer-event-dialog">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <h2 id="organizer-dialog-title">Create event</h2>
+    <form id="organizer-event-form">
+      <label class="form-field">Event name<input name="title" required></label>
+      <div class="form-grid"><label class="form-field">Date<input name="date" type="date" required></label><label class="form-field">Time<input name="time" type="time" required></label></div>
+      <label class="form-field">Venue<input name="venue" required></label>
+      <div class="form-grid"><label class="form-field">City<input name="city" required></label><label class="form-field">Category<select name="category"><option>Music</option><option>Technology</option><option>Arts</option><option>Sports</option><option>Food</option></select></label></div>
+      <div class="form-grid"><label class="form-field">Ticket price<input name="price" type="number" min="0" step="0.01" required></label><label class="form-field">Capacity<input name="capacity" type="number" min="1" required></label></div>
+      <label class="form-field">Status<select name="status"><option>Draft</option><option>Published</option><option>Cancelled</option></select></label>
+      <button class="form-submit" type="submit">Save event</button>
+    </form>
+  </dialog>
+  <div id="organizer-toast" role="status"></div>
+  <script src="organizer.js"></script>
+</body>
+</html>
