@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Dashboard | CareConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="patient-dashboard.css">
+</head>
+<body>
+  <aside class="patient-sidebar"><a class="patient-brand" href="hospital.html"><span>+</span><div><strong>CareConnect</strong><small>Patient portal</small></div></a><nav><button class="active" data-patient-view="overview">Overview</button><button data-patient-view="appointments">Appointments</button><button data-patient-view="medications">Medications</button><button data-patient-view="records">Health records</button><button data-patient-view="messages">Messages</button></nav><div class="patient-profile"><span>AM</span><div><strong>Alex Morgan</strong><small>Patient ID: CC-1042</small></div></div></aside>
+  <div class="patient-shell"><header><button id="patient-menu" type="button">☰</button><div><span>Patient portal</span><b>/</b><strong id="patient-title">Overview</strong></div><a href="hospital.html">Book care</a></header><main>
+    <section id="overview-view" class="patient-view"><div class="patient-heading"><div><p class="eyebrow">PATIENT DASHBOARD</p><h1>Welcome back, Alex</h1><p>Review your care, appointments, and health information.</p></div></div><div class="patient-metrics"><article><span>Upcoming visits</span><strong id="patient-upcoming">0</strong></article><article><span>Active medications</span><strong>2</strong></article><article><span>Unread messages</span><strong>1</strong></article><article><span>Last checkup</span><strong>Nov 2026</strong></article></div><div class="patient-grid"><section class="patient-panel"><div class="panel-heading"><h2>Upcoming appointments</h2><button data-view-link="appointments">View all</button></div><div id="patient-upcoming-list"></div></section><section class="patient-panel"><div class="panel-heading"><h2>Health summary</h2></div><div class="health-summary"><div><span>Blood pressure</span><strong>118/76</strong></div><div><span>Heart rate</span><strong>72 bpm</strong></div><div><span>Last recorded</span><strong>Nov 12</strong></div></div></section></div></section>
+    <section id="appointments-view" class="patient-view" hidden><div class="patient-heading"><h1>Appointments</h1></div><section class="patient-panel"><div id="patient-appointment-history"></div></section></section>
+    <section id="medications-view" class="patient-view" hidden><div class="patient-heading"><h1>Medications</h1></div><section class="patient-panel"><div id="patient-medications"></div></section></section>
+    <section id="records-view" class="patient-view" hidden><div class="patient-heading"><h1>Health records</h1></div><section class="patient-panel"><div id="patient-records"></div></section></section>
+    <section id="messages-view" class="patient-view" hidden><div class="patient-heading"><h1>Messages</h1></div><section class="patient-panel"><div id="patient-messages"></div><form id="patient-message-form"><input id="patient-message-text" placeholder="Write a message to your care team" required><button type="submit">Send</button></form></section></section>
+  </main></div>
+  <script src="patient-dashboard.js"></script>
+</body>
+</html>
