@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinician Portal | CareConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="clinician-portal.css">
+</head>
+<body>
+  <aside class="clinician-sidebar"><a class="clinician-brand" href="hospital.html"><span>+</span><div><strong>CareConnect</strong><small>Clinician portal</small></div></a><nav><button class="active" data-clinician-view="overview">Overview</button><button data-clinician-view="schedule">Schedule</button><button data-clinician-view="patients">Patients</button><button data-clinician-view="messages">Messages</button></nav><div class="clinician-profile"><span>SM</span><div><strong>Dr. Sarah Miller</strong><small>Cardiology</small></div></div></aside>
+  <div class="clinician-shell"><header><button id="clinician-menu" type="button">☰</button><div><span>Clinician portal</span><b>/</b><strong id="clinician-title">Overview</strong></div><a href="hospital.html">Patient booking</a></header><main>
+    <section id="overview-view" class="clinician-view"><div class="clinician-heading"><div><p class="eyebrow">CLINICIAN DASHBOARD</p><h1>Good morning, Dr. Miller</h1><p>Review today's patients and clinical tasks.</p></div></div><div class="clinician-metrics"><article><span>Today's visits</span><strong>8</strong></article><article><span>Waiting</span><strong>2</strong></article><article><span>Follow-ups</span><strong>5</strong></article><article><span>Unread messages</span><strong>3</strong></article></div><section class="clinician-panel"><div class="panel-heading"><h2>Today's schedule</h2></div><div id="clinician-today"></div></section></section>
+    <section id="schedule-view" class="clinician-view" hidden><div class="clinician-heading"><h1>Schedule</h1></div><section class="clinician-panel"><div id="clinician-schedule"></div></section></section>
+    <section id="patients-view" class="clinician-view" hidden><div class="clinician-heading"><div><h1>Patient queue</h1><p>Open patient records and clinical notes.</p></div><input id="patient-search" type="search" placeholder="Search patients"></div><section class="clinician-panel"><div id="clinician-patient-list"></div></section></section>
+    <section id="messages-view" class="clinician-view" hidden><div class="clinician-heading"><h1>Messages</h1></div><section class="clinician-panel"><div id="clinician-message-list"></div><form id="clinician-message-form"><input id="clinician-message-text" placeholder="Write a message" required><button type="submit">Send</button></form></section></section>
+  </main></div>
+  <dialog id="clinical-note-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>Clinical note</h2><form id="clinical-note-form"><label>Patient<input id="clinical-note-patient" readonly></label><label>Visit note<textarea id="clinical-note-text" required></textarea></label><button type="submit">Save note</button></form></dialog>
+  <div id="clinician-toast" role="status"></div>
+  <script src="clinician-portal.js"></script>
+</body>
+</html>
