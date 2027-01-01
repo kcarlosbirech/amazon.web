@@ -1,4 +1,5 @@
 const storageKey="safe-report-reports";
+const draftKey="safe-report-draft";
 let reports=[];
 try{reports=JSON.parse(localStorage.getItem(storageKey)||"[]");if(!Array.isArray(reports))reports=[]}catch{reports=[]}
 const $=s=>document.querySelector(s);
@@ -45,6 +46,7 @@ function validateReport(){
 function submitReport(event){
   event.preventEventDefault();
   if(!validateReport())return;
+  if(!confirm("Review the report details before final submission. Submit this demo report?"))return;
   const anonymous=$("#anonymous-report").checked;
   const report={
     reference:`CR-2027-${String(Date.now()).slice(-6)}`,
@@ -71,6 +73,46 @@ function submitReport(event){
   $("#report-confirmation").showModal();
   event.target.reset();
   toggleContactFields();
+  localStorage.removeItem(draftKey);
+}
+function saveReportDraft(){
+  const draft={
+    incidentType:$("#incident-type").value,
+    incidentDate:$("#incident-date").value,
+    incidentTime:$("#incident-time").value,
+    location:$("#incident-location").value,
+    description:$("#incident-description").value,
+    reporterRole:$("#reporter-role").value,
+    evidence:$("#evidence-available").value,
+    contactPermission:$("#contact-permission").value,
+    anonymous:$("#anonymous-report").checked,
+    reporterName:$("#reporter-name").value,
+    reporterEmail:$("#reporter-email").value,
+    reporterPhone:$("#reporter-phone").value,
+    notes:$("#additional-notes").value
+  };
+  localStorage.setItem(draftKey,JSON.stringify(draft));
+  showToast("Report draft saved");
+}
+function restoreReportDraft(){
+  try{
+    const draft=JSON.parse(localStorage.getItem(draftKey)||"null");
+    if(!draft)return;
+    $("#incident-type").value=draft.incidentType||"";
+    $("#incident-date").value=draft.incidentDate||"";
+    $("#incident-time").value=draft.incidentTime||"";
+    $("#incident-location").value=draft.location||"";
+    $("#incident-description").value=draft.description||"";
+    $("#reporter-role").value=draft.reporterRole||"";
+    $("#evidence-available").value=draft.evidence||"None";
+    $("#contact-permission").value=draft.contactPermission||"Yes";
+    $("#anonymous-report").checked=Boolean(draft.anonymous);
+    $("#reporter-name").value=draft.reporterName||"";
+    $("#reporter-email").value=draft.reporterEmail||"";
+    $("#reporter-phone").value=draft.reporterPhone||"";
+    $("#additional-notes").value=draft.notes||"";
+    toggleContactFields();
+  }catch{}
 }
 function toggleContactFields(){ $("#contact-fields").hidden=$("#anonymous-report").checked; }
 function trackReport(event){
@@ -87,5 +129,7 @@ function trackReport(event){
 $("#crime-report-form").addEventListener("submit",submitReport);
 $("#anonymous-report").addEventListener("change",toggleContactFields);
 $("#report-tracking-form").addEventListener("submit",trackReport);
+$("#save-report-draft").addEventListener("click",saveReportDraft);
 $("#report-confirmation").querySelector(".dialog-close").addEventListener("click",()=>$("#report-confirmation").close());
 toggleContactFields();
+restoreReportDraft();

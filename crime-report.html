@@ -29,7 +29,7 @@
       <form id="crime-report-form" novalidate>
         <fieldset>
           <legend>Incident details</legend>
-          <label>Incident type<select id="incident-type" required><option value="">Select incident type</option><option>Theft</option><option>Vandalism</option><option>Fraud or scam</option><option>Harassment</option><option>Suspicious activity</option><option>Other</option></select><small class="field-error" hidden></small></label>
+          <label>Incident type<select id="incident-type" required><option value="">Select incident type</option><option>Theft</option><option>Vandalism</option><option>Fraud or scam</option><option>Harassment</option><option>Suspicious activity</option><option>Other</option></select><small id="incident-type-guidance" class="field-guidance">Choose the closest category; you can explain details below.</small><small class="field-error" hidden></small></label>
           <label>Date of incident<input id="incident-date" type="date" required><small class="field-error" hidden></small></label>
           <label>Time of incident<input id="incident-time" type="time" required><small class="field-error" hidden></small></label>
           <label>Location or area<input id="incident-location" required placeholder="General area, not a precise private address"><small class="field-error" hidden></small></label>
@@ -55,7 +55,7 @@
           <div id="contact-fields"><label>Full name<input id="reporter-name" autocomplete="name"></label><label>Email address<input id="reporter-email" type="email" autocomplete="email"></label><label>Phone number<input id="reporter-phone" type="tel" autocomplete="tel"></label></div>
         </fieldset>
 
-        <div class="form-submit-row"><p><strong>Demo notice:</strong> This report is stored only in this browser.</p><button type="submit">Submit demo report</button></div>
+        <div class="form-submit-row"><p><strong>Demo notice:</strong> This report is stored only in this browser.</p><button id="save-report-draft" type="button">Save draft</button><button type="submit">Review and submit</button></div>
       </form>
     </section>
 
