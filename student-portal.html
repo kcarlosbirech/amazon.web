@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal | Northfield Academy</title>
+  <link rel="stylesheet" href="student-portal.css">
+</head>
+<body>
+  <aside class="portal-sidebar"><a class="portal-brand" href="school-portals.html"><span>NA</span><div><strong>Northfield</strong><small>Student portal</small></div></a><nav><button class="active" data-view="overview">Overview</button><button data-view="classes">Classes</button><button data-view="assignments">Assignments</button><button data-view="grades">Grades</button><button data-view="attendance">Attendance</button></nav><div class="portal-profile"><span>AM</span><div><strong>Alex Morgan</strong><small>Student · Grade 10</small></div></div></aside>
+  <div class="portal-shell"><header><button id="portal-menu" type="button">☰</button><div><span>Student portal</span><b>/</b><strong id="portal-title">Overview</strong></div><a href="school-portals.html">Portals</a></header><main>
+    <section id="overview-view" class="portal-view"><div class="portal-heading"><div><p class="eyebrow">STUDENT DASHBOARD</p><h1>Welcome back, Alex</h1><p>Here is what is happening in your school day.</p></div></div><div class="stat-grid"><article><span>Classes</span><strong>6</strong></article><article><span>Assignments due</span><strong id="student-due">3</strong></article><article><span>Attendance</span><strong>96%</strong></article><article><span>GPA</span><strong>3.8</strong></article></div><section class="portal-panel"><div class="panel-heading"><h2>Today's schedule</h2></div><div id="student-schedule"></div></section></section>
+    <section id="classes-view" class="portal-view" hidden><div class="portal-heading"><h1>My classes</h1></div><div class="card-grid" id="student-classes"></div></section>
+    <section id="assignments-view" class="portal-view" hidden><div class="portal-heading"><h1>Assignments</h1></div><section class="portal-panel"><div id="student-assignment-list"></div></section></section>
+    <section id="grades-view" class="portal-view" hidden><div class="portal-heading"><h1>Grades</h1></div><section class="portal-panel"><div class="table-wrap"><table><thead><tr><th>Course</th><th>Assessment</th><th>Grade</th><th>Score</th></tr></thead><tbody id="student-grades"></tbody></table></div></section></section>
+    <section id="attendance-view" class="portal-view" hidden><div class="portal-heading"><h1>Attendance</h1></div><section class="portal-panel"><div id="student-attendance"></div></section></section>
+  </main></div>
+  <script src="student-portal.js"></script>
+</body>
+</html>
