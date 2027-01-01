@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages | National Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="government-messages.css">
+</head>
+<body>
+  <header class="messages-header">
+    <a class="messages-brand" href="government.html"><span>NS</span><div><strong>National Services</strong><small>Secure messages</small></div></a>
+    <a href="government.html">← Back to portal</a>
+  </header>
+
+  <main class="messages-page">
+    <section class="messages-heading"><div><p class="eyebrow">CITIZEN MESSAGES</p><h1>Application messages</h1><p>Communicate with staff about your applications.</p></div><button id="new-message" type="button">+ New message</button></section>
+    <section class="messages-layout">
+      <aside class="conversation-list">
+        <div class="conversation-search"><input id="conversation-search" type="search" placeholder="Search messages"></div>
+        <div id="conversation-items"></div>
+      </aside>
+      <section class="conversation-panel">
+        <div class="conversation-header"><div><h2 id="conversation-title">Select a conversation</h2><p id="conversation-subtitle">Choose a message to view the conversation.</p></div><span id="conversation-status"></span></div>
+        <div id="message-thread" class="message-thread"><p class="empty-thread">No conversation selected.</p></div>
+        <form id="reply-form" hidden>
+          <label for="reply-message">Reply</label>
+          <textarea id="reply-message" required placeholder="Write a message"></textarea>
+          <div><label class="attachment-label">Attach file<input id="reply-attachment" type="file" accept=".pdf,.jpg,.jpeg,.png"></label><button type="submit">Send reply</button></div>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="message-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>New message</h2><form id="new-message-form"><label>Application reference<select id="message-reference" required></select></label><label>Subject<input id="message-subject" required></label><label>Message<textarea id="message-body" required></textarea></label><button type="submit">Send message</button></form></dialog>
+  <div id="messages-toast" role="status"></div>
+  <script src="government-messages.js"></script>
+</body>
+</html>
