@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Screening | HirePath</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="screening.css">
+</head>
+<body>
+  <header class="screening-header"><a class="screening-brand" href="jobs.html"><span>H</span><strong>HirePath</strong></a><a href="recruiter.html">← Recruiter workspace</a></header>
+  <main class="screening-page">
+    <section class="screening-heading"><div><p class="eyebrow">AUTOMATED SCREENING</p><h1>Screen candidates consistently</h1><p>Configure rule-based screening and review ranked applicants.</p></div><button id="run-screening" type="button">Run screening</button></section>
+    <section class="screening-summary"><article><span>Applicants screened</span><strong id="screened-count">0</strong></article><article><span>Strong matches</span><strong id="strong-count">0</strong></article><article><span>Needs review</span><strong id="review-count">0</strong></article></section>
+    <section class="screening-layout">
+      <aside class="screening-rules"><h2>Screening rules</h2><p>Adjust demo scoring rules.</p><label>Required skills<textarea id="required-skills">JavaScript, React, Accessibility</textarea></label><label>Minimum experience (years)<input id="minimum-experience" type="number" min="0" value="3"></label><label>Minimum score<select id="minimum-score"><option>60</option><option selected>70</option><option>80</option><option>90</option></select></label><button id="save-rules" type="button">Save rules</button></aside>
+      <section class="screening-results"><div class="panel-heading"><div><h2>Screening results</h2><p>Rule-based demo assessment</p></div></div><div id="screening-list"></div></section>
+    </section>
+  </main>
+  <div id="screening-toast" role="status"></div>
+  <script src="screening.js"></script>
+</body>
+</html>
