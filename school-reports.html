@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Reports and Analytics | Northfield Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="school-reports.css">
+</head>
+<body>
+  <header class="reports-header"><a class="reports-brand" href="school-portals.html"><span>NA</span><div><strong>Northfield Academy</strong><small>Reports and analytics</small></div></a><a href="admin-portal.html">← Administrator portal</a></header>
+  <main class="reports-page">
+    <section class="reports-heading"><div><p class="eyebrow">SCHOOL ANALYTICS</p><h1>Reports and insights</h1><p>Review enrollment, attendance, academic performance, and fee collection.</p></div><div><select id="report-period"><option value="term">This term</option><option value="month">This month</option><option value="year">Academic year</option></select><button id="export-report" type="button">Export report</button></div></section>
+    <section class="report-kpis"><article><span>Total students</span><strong id="report-students">1,284</strong><small>+3.2% this term</small></article><article><span>Attendance rate</span><strong id="report-attendance">95.4%</strong><small>+1.1% this term</small></article><article><span>Average grade</span><strong id="report-grade">87.6%</strong><small>+2.4% this term</small></article><article><span>Fees collected</span><strong id="report-fees">$684K</strong><small>74% of total due</small></article></section>
+    <section class="report-grid">
+      <article class="report-panel"><div class="panel-heading"><div><h2>Enrollment trend</h2><p>Students by month</p></div></div><div class="trend-chart" id="enrollment-chart"></div></article>
+      <article class="report-panel"><div class="panel-heading"><div><h2>Attendance by grade</h2><p>Current term averages</p></div></div><div id="attendance-breakdown"></div></article>
+    </section>
+    <section class="report-grid">
+      <article class="report-panel"><div class="panel-heading"><div><h2>Academic performance</h2><p>Average score by subject</p></div></div><div id="performance-breakdown"></div></article>
+      <article class="report-panel"><div class="panel-heading"><div><h2>Fee collection</h2><p>Collected and outstanding</p></div></div><div class="fee-donut" id="fee-donut"><strong>74%</strong><span>Collected</span></div><div id="fee-breakdown"></div></article>
+    </section>
+  </main>
+  <div id="reports-toast" role="status"></div>
+  <script src="school-reports.js"></script>
+</body>
+</html>
