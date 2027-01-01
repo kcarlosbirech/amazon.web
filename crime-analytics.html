@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investigative Analytics | SafeReport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="crime-analytics.css">
+</head>
+<body>
+  <header class="analytics-header">
+    <a class="analytics-brand" href="crime-cases.html"><span>SR</span><div><strong>SafeReport</strong><small>Investigative analytics</small></div></a>
+    <a href="crime-cases.html">← Case management</a>
+  </header>
+  <main class="analytics-page">
+    <section class="analytics-heading"><div><p class="eyebrow">OPERATIONS OVERVIEW</p><h1>Investigative analytics</h1><p>Review report trends and case workload. Demo data only.</p></div><div><select id="analytics-period"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">This year</option></select><button id="analytics-export" type="button">Export CSV</button></div></section>
+    <section class="analytics-kpis">
+      <article><span>Total reports</span><strong id="analytics-total">0</strong><small>All received reports</small></article>
+      <article><span>Open cases</span><strong id="analytics-open">0</strong><small>Assigned or active</small></article>
+      <article><span>High priority</span><strong id="analytics-high">0</strong><small>Requires attention</small></article>
+      <article><span>Closure rate</span><strong id="analytics-closure">0%</strong><small>Closed / total</small></article>
+    </section>
+    <section class="analytics-grid">
+      <article class="analytics-panel"><div class="panel-heading"><div><h2>Report trend</h2><p>Reports by month</p></div></div><div class="trend-chart" id="trend-chart"></div></article>
+      <article class="analytics-panel"><div class="panel-heading"><div><h2>Incident mix</h2><p>Reports by incident type</p></div></div><div id="incident-mix"></div></article>
+    </section>
+    <section class="analytics-grid">
+      <article class="analytics-panel"><div class="panel-heading"><div><h2>Case status</h2><p>Current workload distribution</p></div></div><div id="status-distribution"></div></article>
+      <article class="analytics-panel"><div class="panel-heading"><div><h2>Priority distribution</h2><p>Current case priority mix</p></div></div><div id="priority-distribution"></div></article>
+    </section>
+  </main>
+  <div id="analytics-toast" role="status"></div>
+  <script src="crime-analytics.js"></script>
+</body>
+</html>
