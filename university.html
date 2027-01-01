@@ -12,7 +12,7 @@
 <body>
   <aside class="student-sidebar">
     <a class="student-brand" href="university.html"><span>U</span><div><strong>Northbridge University</strong><small>Student portal</small></div></a>
-    <nav><button class="active" data-student-view="dashboard">Dashboard</button><button data-student-view="registration">Course registration</button><button data-student-view="schedule">My schedule</button><button data-student-view="records">Academic records</button><button data-student-view="transcript">Transcript</button><button data-student-view="finance">Student finance</button><button data-student-view="degree">Degree audit</button><button data-student-view="performance">Attendance & grades</button><button data-student-view="resources">Library & resources</button><button data-student-view="campus">Campus services</button></nav>
+    <nav><button class="active" data-student-view="dashboard">Dashboard</button><button data-student-view="registration">Course registration</button><button data-student-view="schedule">My schedule</button><button data-student-view="records">Academic records</button><button data-student-view="transcript">Transcript</button><button data-student-view="finance">Student finance</button><button data-student-view="degree">Degree audit</button><button data-student-view="performance">Attendance & grades</button><button data-student-view="resources">Library & resources</button><button data-student-view="campus">Campus services</button><button data-student-view="advising">Faculty & advising</button></nav>
     <div class="student-profile"><span>AM</span><div><strong id="student-profile-name">Alex Morgan</strong><small id="student-profile-id">Student ID: NB-2027-0142</small></div></div>
   </aside>
 
@@ -95,10 +95,17 @@
         </div>
         <div class="campus-service-grid" id="campus-service-grid"></div>
       </section>
+
+      <section id="advising-view" class="student-view" hidden>
+        <div class="student-heading"><div><p class="eyebrow">ACADEMIC SUPPORT</p><h1>Faculty and advising</h1><p>Contact faculty and schedule advising appointments.</p></div><button id="book-advising" type="button">Book advising</button></div>
+        <section class="advisor-card"><div class="advisor-avatar">SR</div><div><p class="eyebrow">YOUR ADVISOR</p><h2>Dr. Sarah Reynolds</h2><p>Computer Science Academic Advisor</p><small>Office: Science Hall 310 · Mon/Fri 10:00 AM-12:00 PM</small></div><button id="contact-advisor" type="button">Contact advisor</button></section>
+        <section class="student-panel"><div class="panel-heading"><div><h2>Faculty directory</h2><p>Course instructors for Spring 2027</p></div><input id="faculty-search" type="search" placeholder="Search faculty"></div><div id="faculty-grid"></div></section>
+      </section>
     </main>
   </div>
   <dialog id="registration-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>Registration summary</h2><div id="registration-summary"></div></dialog>
   <dialog id="payment-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>Make a payment</h2><form id="payment-form"><label>Payment amount<input id="payment-amount" type="number" min="1" step="0.01" required></label><label>Payment method<select id="payment-method"><option>Credit or debit card</option><option>Bank transfer</option></select></label><label>Card or account reference<input id="payment-reference" required placeholder="Demo reference"></label><p class="payment-demo">Demo only. Do not enter real financial information.</p><button type="submit">Submit demo payment</button></form></dialog>
+  <dialog id="advising-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>Book advising appointment</h2><form id="advising-form"><label>Appointment date<input id="advising-date" type="date" required></label><label>Preferred time<select id="advising-time"><option>9:00 AM</option><option>10:30 AM</option><option>1:00 PM</option><option>2:30 PM</option></select></label><label>Topic<select id="advising-topic"><option>Course selection</option><option>Degree progress</option><option>Academic concerns</option><option>Career planning</option></select></label><button type="submit">Request appointment</button></form></dialog>
   <div id="student-toast" role="status"></div>
   <script src="university.js"></script>
 </body>

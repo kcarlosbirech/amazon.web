@@ -41,6 +41,12 @@ const campusServices=[
   {id:"CSVC-5",name:"Counseling services",category:"Health",description:"Access confidential counseling and well-being support."},
   {id:"CSVC-6",name:"Accessibility services",category:"Support",description:"Request accommodations and access campus accessibility resources."}
 ];
+const faculty=[
+  {id:"FAC-1",name:"Dr. Sophia Miller",department:"Computer Science",office:"Tech 204",officeHours:"Mon/Wed 10:00-11:30"},
+  {id:"FAC-2",name:"Prof. James Wilson",department:"Mathematics",office:"Science 112",officeHours:"Tue/Thu 11:00-12:30"},
+  {id:"FAC-3",name:"Dr. Maya Patel",department:"English",office:"Arts 301",officeHours:"Tue/Thu 14:00-15:30"},
+  {id:"FAC-4",name:"Dr. Noah Kim",department:"Biology",office:"Science 201",officeHours:"Mon/Wed 15:00-16:30"}
+];
 let campusCategory="all";
 let resourceCategory="all",resourceQuery="";
 let savedResources=[];
@@ -128,7 +134,11 @@ function renderCampusServices(){
   const filtered=campusServices.filter(s=>campusCategory==="all"||s.category===campusCategory);
   $("#campus-service-grid").innerHTML=filtered.map(s=>`<article class="campus-service-card"><h2>${esc(s.name)}</h2><p>${esc(s.description)}</p><div><span>${esc(s.category)}</span><button data-request-service="${s.id}">Request</button></div></article>`).join("");
 }
-function render(){renderCourses();renderSchedule();renderRecords();renderFinance();renderDegree();renderPerformance();renderResources();renderCampusServices()}
+function renderFaculty(){
+  const query=$("#faculty-search").value.trim().toLowerCase();
+  $("#faculty-grid").innerHTML=faculty.filter(f=>`${f.name} ${f.department} ${f.office}`.toLowerCase().includes(query)).map(f=>`<article class="faculty-card"><strong>${esc(f.name)}</strong><span>${esc(f.department)} · ${esc(f.office)}</span><span>Office hours: ${esc(f.officeHours)}</span></article>`).join("");
+}
+function render(){renderCourses();renderSchedule();renderRecords();renderFinance();renderDegree();renderPerformance();renderResources();renderCampusServices();renderFaculty()}
 document.querySelectorAll("[data-student-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.studentView)));
 document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
 $("#go-registration").addEventListener("click",()=>showView("registration"));
@@ -163,6 +173,11 @@ $("#payment-form").addEventListener("submit",event=>{
   $("#payment-dialog").close();event.target.reset();renderFinance();showToast("Demo payment posted");
 });
 $("#graduation-request").addEventListener("click",()=>showToast("Graduation review request submitted for demo processing."));
+$("#faculty-search").addEventListener("input",renderFaculty);
+$("#book-advising").addEventListener("click",()=>$("#advising-dialog").showModal());
+$("#contact-advisor").addEventListener("click",()=>showToast("Advisor contact request sent."));
+$("#advising-dialog").querySelector(".dialog-close").addEventListener("click",()=>$("#advising-dialog").close());
+$("#advising-form").addEventListener("submit",event=>{event.preventEventDefault();$("#advising-dialog").close();event.target.reset();showToast("Advising appointment requested.")});
 $("#resource-search-form").addEventListener("submit",event=>{event.preventDefault();resourceQuery=$("#resource-search").value.trim().toLowerCase();renderResources()});
 document.querySelectorAll("[data-resource-category]").forEach(b=>b.addEventListener("click",()=>{resourceCategory=b.dataset.resourceCategory;document.querySelectorAll("[data-resource-category]").forEach(x=>x.classList.toggle("active",x===b));renderResources()}));
 document.querySelectorAll("[data-campus-category]").forEach(b=>b.addEventListener("click",()=>{campusCategory=b.dataset.campusCategory;document.querySelectorAll("[data-campus-category]").forEach(x=>x.classList.toggle("active",x===b));renderCampusServices()}));
