@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Portal | Northfield Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="teacher-portal.css">
+</head>
+<body>
+  <aside class="teacher-sidebar"><a class="teacher-brand" href="school-portals.html"><span>NA</span><div><strong>Northfield</strong><small>Teacher portal</small></div></a><nav><button class="active" data-teacher-view="overview">Overview</button><button data-teacher-view="classes">My classes</button><button data-teacher-view="attendance">Attendance</button><button data-teacher-view="assignments">Assignments</button><button data-teacher-view="grades">Grades</button><button data-teacher-view="messages">Messages</button></nav><div class="teacher-profile"><span>SM</span><div><strong>Sarah Miller</strong><small>Mathematics Teacher</small></div></div></aside>
+  <div class="teacher-shell"><header><button id="teacher-menu" type="button">☰</button><div><span>Teacher portal</span><b>/</b><strong id="teacher-title">Overview</strong></div><a href="school-portals.html">Portals</a></header><main>
+    <section id="overview-view" class="teacher-view"><div class="teacher-heading"><div><p class="eyebrow">TEACHER DASHBOARD</p><h1>Good morning, Sarah</h1><p>Review classes, attendance, and upcoming teaching tasks.</p></div></div><div class="teacher-metrics"><article><span>Classes</span><strong>4</strong></article><article><span>Students</span><strong>112</strong></article><article><span>Assignments due</span><strong>6</strong></article><article><span>Unread messages</span><strong>3</strong></article></div><section class="teacher-panel"><div class="panel-heading"><h2>Today's classes</h2></div><div id="teacher-today-classes"></div></section></section>
+    <section id="classes-view" class="teacher-view" hidden><div class="teacher-heading"><h1>My classes</h1></div><div class="teacher-card-grid" id="teacher-class-grid"></div></section>
+    <section id="attendance-view" class="teacher-view" hidden><div class="teacher-heading"><div><h1>Attendance</h1><p>Mark and review student attendance.</p></div><select id="attendance-class"><option>Grade 10-A Mathematics</option><option>Grade 10-B Mathematics</option><option>Grade 11-A Algebra</option></select></div><section class="teacher-panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Status</th><th>Note</th></tr></thead><tbody id="teacher-attendance"></tbody></table></div><div class="teacher-panel-actions"><button id="save-attendance" type="button">Save attendance</button></div></section></section>
+    <section id="assignments-view" class="teacher-view" hidden><div class="teacher-heading"><div><h1>Assignments</h1><p>Create and manage class assignments.</p></div><button id="create-assignment" type="button">+ Create assignment</button></div><section class="teacher-panel"><div id="teacher-assignment-list"></div></section></section>
+    <section id="grades-view" class="teacher-view" hidden><div class="teacher-heading"><h1>Grades</h1></div><section class="teacher-panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Assignment</th><th>Score</th><th>Grade</th></tr></thead><tbody id="teacher-grades"></tbody></table></div></section></section>
+    <section id="messages-view" class="teacher-view" hidden><div class="teacher-heading"><h1>Messages</h1></div><section class="teacher-panel"><div id="teacher-message-list"></div><form id="teacher-message-form"><input id="teacher-message-text" placeholder="Write a message" required><button type="submit">Send</button></form></section></section>
+  </main></div>
+  <dialog id="assignment-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>Create assignment</h2><form id="assignment-form"><label>Title<input name="title" required></label><label>Class<select name="class"><option>Grade 10-A Mathematics</option><option>Grade 10-B Mathematics</option><option>Grade 11-A Algebra</option></select></label><label>Due date<input name="due" type="date" required></label><button type="submit">Save assignment</button></form></dialog>
+  <div id="teacher-toast" role="status"></div>
+  <script src="teacher-portal.js"></script>
+</body>
+</html>
