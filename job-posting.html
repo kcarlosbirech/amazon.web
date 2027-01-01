@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Posting Management | HirePath</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="job-posting.css">
+</head>
+<body>
+  <header class="posting-header"><a class="posting-brand" href="jobs.html"><span>H</span><strong>HirePath</strong></a><a href="recruiter.html">← Recruiter workspace</a></header>
+  <main class="posting-page">
+    <section class="posting-heading"><div><p class="eyebrow">JOB POSTING MANAGEMENT</p><h1>Create and manage roles</h1><p>Publish opportunities, control visibility, and track application volume.</p></div><button id="create-posting" type="button">+ Create job post</button></section>
+    <section class="posting-summary"><article><span>Published</span><strong id="posting-published">0</strong></article><article><span>Drafts</span><strong id="posting-drafts">0</strong></article><article><span>Closed</span><strong id="posting-closed">0</strong></article></section>
+    <section class="posting-panel"><div class="panel-heading"><div><h2>Job posts</h2><p>Manage roles across the hiring team</p></div><input id="posting-search" type="search" placeholder="Search posts"></div><div class="table-wrap"><table><thead><tr><th>Role</th><th>Department</th><th>Location</th><th>Applicants</th><th>Status</th><th></th></tr></thead><tbody id="posting-table"></tbody></table></div></section>
+  </main>
+  <dialog id="posting-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2 id="posting-dialog-title">Create job post</h2><form id="posting-form"><label>Job title<input name="title" required></label><label>Department<select name="department"><option>Technology</option><option>Design</option><option>Marketing</option><option>Finance</option><option>Operations</option></select></label><div class="form-grid"><label>Location<input name="location" required></label><label>Employment type<select name="type"><option>Full-time</option><option>Contract</option><option>Part-time</option><option>Internship</option></select></label></div><label>Salary range<input name="salary" placeholder="$90,000 - $120,000" required></label><label>Description<textarea name="description" required></textarea></label><label>Status<select name="status"><option>Draft</option><option>Published</option><option>Closed</option></select></label><button type="submit">Save job post</button></form></dialog>
+  <div id="posting-toast" role="status"></div>
+  <script src="job-posting.js"></script>
+</body>
+</html>
