@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing and Receipts | BistroHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="restaurant-billing.css">
+</head>
+<body>
+  <header class="billing-header"><a class="billing-brand" href="restaurant.html"><span>BH</span><div><strong>BistroHub</strong><small>Billing and receipts</small></div></a><nav><a href="restaurant.html">Ordering</a><a href="restaurant-kitchen.html">Kitchen</a><a href="restaurant-inventory.html">Inventory</a></nav></header>
+  <main class="billing-page">
+    <section class="billing-heading"><div><p class="eyebrow">PAYMENTS</p><h1>Billing and receipts</h1><p>Review orders, collect payments, and generate receipts.</p></div></section>
+    <section class="billing-summary"><article><span>Open bills</span><strong id="open-bill-count">0</strong></article><article><span>Paid today</span><strong id="paid-total">$0.00</strong></article><article><span>Average bill</span><strong id="average-bill">$0.00</strong></article></section>
+    <section class="billing-layout"><section class="billing-panel"><div class="panel-heading"><div><h2>Orders</h2><p>Ready for payment or already paid</p></div></div><div id="billing-orders"></div></section><section class="receipt-panel"><div id="receipt-preview"><p class="empty-receipt">Select an order to preview the receipt.</p></div></section></section>
+  </main>
+  <dialog id="payment-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>Collect payment</h2><form id="payment-form"><label>Payment method<select id="payment-method"><option>Card</option><option>Cash</option><option>Digital wallet</option></select></label><label>Amount received<input id="payment-amount" type="number" min="0" step="0.01" required></label><p class="demo-payment">Demo payment only. Do not enter real card information.</p><button type="submit">Complete payment</button></form></dialog>
+  <div id="billing-toast" role="status"></div>
+  <script src="restaurant-billing.js"></script>
+</body>
+</html>
