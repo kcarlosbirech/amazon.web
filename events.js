@@ -101,7 +101,8 @@ function renderTickets(){
       <p>${esc(b.venue)}, ${esc(b.city)}</p>
       <p>${esc(b.ticketType)} · Qty ${b.quantity}</p>
       <p>Attendee: ${esc(b.attendee)}</p>
-      <strong>${esc(b.id)} · ${money(b.total)}</strong>
+      <img class="ticket-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(b.id)}" alt="QR code for ticket ${esc(b.id)}">
+      <strong class="ticket-reference">${esc(b.id)} · ${money(b.total)}</strong>
     </article>
   `).join(""):'<p class="empty-tickets">No tickets yet. Discover an event and book your first experience.</p>';
 }

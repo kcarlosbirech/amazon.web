@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Check-in | Evently</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkin.css">
+</head>
+<body>
+  <header class="checkin-header">
+    <a href="events.html" class="checkin-brand"><span>e</span>evently</a>
+    <div><strong>Event Check-in</strong><small>Staff access</small></div>
+  </header>
+  <main class="checkin-page">
+    <section class="checkin-intro">
+      <p class="eyebrow">TICKET VALIDATION</p>
+      <h1>Check guests in quickly and securely.</h1>
+      <p>Enter a ticket code or scan a QR code to validate admission.</p>
+    </section>
+    <section class="scanner-panel">
+      <div class="scanner-camera" id="scanner-camera">
+        <div class="scanner-frame"></div>
+        <p>Camera preview</p>
+        <small>Camera scanning requires secure HTTPS and device permission.</small>
+      </div>
+      <form id="ticket-check-form">
+        <label>Ticket code<input id="ticket-code" type="text" placeholder="TKT-XXXXXXXX" autocomplete="off" required></label>
+        <button type="submit">Validate ticket</button>
+      </form>
+    </section>
+    <section class="validation-result" id="validation-result" hidden></section>
+    <section class="checkin-log">
+      <div><h2>Recent check-ins</h2><p>Validation activity for this session.</p></div>
+      <button id="clear-log" type="button">Clear log</button>
+      <div id="checkin-list"></div>
+    </section>
+  </main>
+  <script src="checkin.js"></script>
+</body>
+</html>
