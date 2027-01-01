@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Amazon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="detail-header">
+    <a class="logo" href="index.html" aria-label="Amazon home"><span>amazon</span><i></i></a>
+    <a href="index.html" class="detail-home">← Back to shopping</a>
+    <strong>Secure checkout</strong>
+  </header>
+
+  <main class="checkout-page" id="main-content">
+    <section class="checkout-form-panel">
+      <div id="checkout-content">
+        <h1>Checkout</h1>
+        <form id="checkout-form">
+          <h2>Delivery address</h2>
+          <div class="form-grid">
+            <label>Full name<input name="name" required autocomplete="name"></label>
+            <label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label>
+            <label class="full-width">Street address<input name="address" required autocomplete="street-address"></label>
+            <label>City<input name="city" required autocomplete="address-level2"></label>
+            <label>State<input name="state" required autocomplete="address-level1"></label>
+            <label>ZIP code<input name="zip" required autocomplete="postal-code"></label>
+            <label>Country
+              <select name="country" required>
+                <option value="United States">United States</option>
+                <option value="Canada">Canada</option>
+                <option value="United Kingdom">United Kingdom</option>
+              </select>
+            </label>
+          </div>
+
+          <h2>Payment</h2>
+          <div class="demo-payment">Demo checkout: no payment information is collected.</div>
+          <div class="form-grid">
+            <label class="full-width">Card number<input name="card" inputmode="numeric" pattern="[0-9 ]{12,23}" placeholder="4242 4242 4242 4242" required></label>
+            <label>Expiry<input name="expiry" placeholder="MM / YY" required></label>
+            <label>Security code<input name="cvc" inputmode="numeric" pattern="[0-9]{3,4}" placeholder="123" required></label>
+          </div>
+          <button class="place-order" type="submit">Place your order</button>
+        </form>
+      </div>
+    </section>
+
+    <aside class="order-summary">
+      <h2>Order summary</h2>
+      <div id="checkout-items"></div>
+      <div class="summary-line"><span>Items:</span><strong id="items-total">$0.00</strong></div>
+      <div class="summary-line"><span>Delivery:</span><strong class="free-delivery">FREE</strong></div>
+      <div class="summary-line grand-total"><span>Order total:</span><strong id="order-total">$0.00</strong></div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="footer-bottom"><span>amazon</span><small>© 2027 Amazon-style demo</small></div>
+  </footer>
+
+  <script src="checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Amazon-inspired shopping storefront">
+  <title>Amazon | Online Shopping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-main">
+      <a class="logo" href="#" aria-label="Amazon home">
+        <span>amazon</span>
+        <i></i>
+      </a>
+
+      <button class="deliver-to" type="button">
+        <span class="pin">⌖</span>
+        <span><small>Deliver to</small><strong>New York 10001</strong></span>
+      </button>
+
+      <form class="search" id="search-form" role="search">
+        <select id="search-category" aria-label="Search category">
+          <option value="all">All</option>
+          <option value="electronics">Electronics</option>
+          <option value="home">Home</option>
+          <option value="fashion">Fashion</option>
+          <option value="books">Books</option>
+        </select>
+        <input id="search-input" type="search" placeholder="Search Amazon" autocomplete="off">
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+
+      <button class="account" type="button" id="account-button">
+        <small>Hello, sign in</small>
+        <strong>Account &amp; Lists</strong>
+      </button>
+
+      <button class="orders" type="button">
+        <small>Returns</small>
+        <strong>&amp; Orders</strong>
+      </button>
+
+      <button class="cart" type="button" id="cart-button" aria-label="Open cart">
+        <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+        <span class="cart-icon">🛒</span>
+        <strong>Cart</strong>
+      </button>
+    </div>
+
+    <nav class="nav-strip" aria-label="Main navigation">
+      <button id="menu-button" type="button">☰ <span>All</span></button>
+      <a href="#deals">Today's Deals</a>
+      <a href="#products">Best Sellers</a>
+      <a href="#categories">Customer Service</a>
+      <a href="#footer">Registry</a>
+      <a href="#footer">Gift Cards</a>
+      <a href="#deals">Sell</a>
+      <span class="nav-promo">Great deals. Every day.</span>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">SPRING SAVINGS EVENT</p>
+        <h1>Big ideas.<br>Better prices.</h1>
+        <p>Refresh your everyday essentials with deals up to 40% off.</p>
+        <a class="primary-button" href="#deals">Shop the deals</a>
+      </div>
+      <div class="hero-note">
+        <strong>Up to 40% off</strong>
+        <span>Selected home &amp; electronics</span>
+      </div>
+    </section>
+
+    <section class="category-grid section" id="categories" aria-label="Shop by category">
+      <article class="category-card">
+        <h2>Upgrade your home</h2>
+        <div class="category-image home-image"></div>
+        <a href="#products" data-category="home">Shop home</a>
+      </article>
+      <article class="category-card">
+        <h2>Top tech picks</h2>
+        <div class="category-image tech-image"></div>
+        <a href="#products" data-category="electronics">Explore electronics</a>
+      </article>
+      <article class="category-card">
+        <h2>Refresh your style</h2>
+        <div class="category-image fashion-image"></div>
+        <a href="#products" data-category="fashion">Shop fashion</a>
+      </article>
+      <article class="category-card">
+        <h2>Read something great</h2>
+        <div class="category-image books-image"></div>
+        <a href="#products" data-category="books">Discover books</a>
+      </article>
+    </section>
+
+    <section class="deal-banner section" id="deals">
+      <div>
+        <p class="eyebrow">LIMITED-TIME DEALS</p>
+        <h2>Today's standout savings</h2>
+      </div>
+      <a href="#products">See all deals →</a>
+    </section>
+
+    <section class="products-section section" id="products">
+      <div class="section-heading">
+        <h2 id="products-title">Popular picks</h2>
+        <button class="text-button" id="clear-filter" type="button" hidden>Clear filter</button>
+      </div>
+      <div class="results-toolbar">
+        <label>Price
+          <select id="price-filter">
+            <option value="all">Any price</option>
+            <option value="under25">Under $25</option>
+            <option value="25to50">$25 to $50</option>
+            <option value="over50">$50 and over</option>
+          </select>
+        </label>
+        <label>Sort by
+          <select id="sort-filter">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Customer Rating</option>
+          </select>
+        </label>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>No matching products found.</p>
+    </section>
+
+    <section class="sign-in-banner section">
+      <h2>See personalized recommendations</h2>
+      <button type="button" id="signin-banner">Sign in</button>
+      <p>New customer? <a href="#">Start here</a></p>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <a class="back-to-top" href="#">Back to top</a>
+    <div class="footer-grid">
+      <div><h3>Get to Know Us</h3><a href="#">Careers</a><a href="#">About Amazon</a></div>
+      <div><h3>Make Money with Us</h3><a href="#">Sell products</a><a href="#">Become an Affiliate</a></div>
+      <div><h3>Amazon Payment Products</h3><a href="#">Amazon Visa</a><a href="#">Shop with Points</a></div>
+      <div><h3>Let Us Help You</h3><a href="#">Your Account</a><a href="#">Help</a></div>
+    </div>
+    <div class="footer-bottom"><span>amazon</span><small>© 2027 Amazon-style demo</small></div>
+  </footer>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button id="close-cart" type="button" aria-label="Close cart">×</button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="drawer-total">
+      <strong>Total: <span id="cart-total">$0.00</span></strong>
+      <button type="button" id="checkout-button">Proceed to checkout</button>
+    </div>
+  </aside>
+
+  <aside class="menu-drawer" id="menu-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Browse Amazon</h2>
+      <button id="close-menu" type="button" aria-label="Close menu">×</button>
+    </div>
+    <nav class="mobile-nav">
+      <a href="#deals">Today's Deals</a>
+      <a href="#products">Best Sellers</a>
+      <a href="#categories">Shop by Category</a>
+      <a href="#footer">Customer Service</a>
+      <a href="#footer">Gift Cards</a>
+      <a href="#footer">Registry</a>
+    </nav>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  <dialog id="account-dialog">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <h2>Sign in</h2>
+    <form id="signin-form">
+      <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+      <label>Password<input name="password" type="password" required minlength="6" placeholder="At least 6 characters"></label>
+      <button type="submit">Continue</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
