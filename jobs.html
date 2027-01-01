@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HirePath | Find Your Next Role</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="jobs.css">
+</head>
+<body>
+  <header class="jobs-header">
+    <a class="jobs-brand" href="jobs.html"><span>H</span><strong>HirePath</strong></a>
+    <nav><a href="#jobs">Find jobs</a><a href="#companies">Companies</a><a href="#career-resources">Career resources</a></nav>
+    <div class="jobs-header-actions"><button id="saved-jobs-button" type="button">Saved jobs (<span id="saved-count">0</span>)</button><button id="applications-button" type="button">My applications</button><button id="candidate-signin" type="button">Sign in</button></div>
+  </header>
+
+  <main>
+    <section class="jobs-hero">
+      <div><p class="eyebrow">BUILD YOUR NEXT CHAPTER</p><h1>Great work starts<br>with the right role.</h1><p>Search opportunities from growing companies and submit applications in one place.</p></div>
+      <form id="job-search-form" class="job-search">
+        <label>What<input id="job-query" type="search" placeholder="Job title, skill, or keyword"></label>
+        <label>Where<input id="job-location" placeholder="City or remote"></label>
+        <button type="submit">Find jobs</button>
+      </form>
+    </section>
+
+    <section class="jobs-section" id="jobs">
+      <div class="section-heading"><div><p class="eyebrow">OPPORTUNITIES</p><h2 id="jobs-heading">Recommended roles</h2></div><select id="job-sort"><option value="featured">Featured</option><option value="newest">Newest</option><option value="salary-high">Highest salary</option><option value="salary-low">Lowest salary</option></select></div>
+      <div class="job-filter-row"><button class="active" data-job-filter="all">All roles</button><button data-job-filter="Technology">Technology</button><button data-job-filter="Design">Design</button><button data-job-filter="Marketing">Marketing</button><button data-job-filter="Finance">Finance</button><button data-job-filter="Operations">Operations</button></div>
+      <div class="job-grid" id="job-grid"></div>
+      <p id="job-empty" hidden>No jobs match your search.</p>
+    </section>
+
+    <section class="jobs-section company-section" id="companies"><div class="section-heading"><div><p class="eyebrow">COMPANIES</p><h2>Discover employers</h2></div></div><div class="company-grid"><article><span>AV</span><h3>Atlas Ventures</h3><p>Technology · 18 open roles</p></article><article><span>NL</span><h3>Northline</h3><p>Finance · 9 open roles</p></article><article><span>OP</span><h3>Orbit Products</h3><p>Design · 12 open roles</p></article><article><span>BR</span><h3>Brightworks</h3><p>Operations · 7 open roles</p></article></div></section>
+
+    <section class="jobs-section resource-section" id="career-resources"><div class="section-heading"><div><p class="eyebrow">CAREER RESOURCES</p><h2>Prepare for what comes next</h2></div></div><div class="resource-grid"><article><h3>Resume guide</h3><p>Build a clear resume that highlights experience and measurable impact.</p></article><article><h3>Interview preparation</h3><p>Practice common questions and develop strong examples.</p></article><article><h3>Career growth</h3><p>Explore skills and opportunities for long-term professional development.</p></article></div></section>
+  </main>
+
+  <footer><a class="jobs-brand" href="jobs.html"><span>H</span><strong>HirePath</strong></a><p>Find work that moves you forward.</p><small>© 2027 HirePath demo</small></footer>
+
+  <dialog id="job-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="job-dialog-content"></div></dialog>
+  <aside class="applications-drawer" id="applications-drawer" aria-hidden="true"><div class="drawer-heading"><h2 id="applications-drawer-title">My applications</h2><button id="close-applications" type="button" aria-label="Close applications">×</button></div><div id="applications-list"></div></aside>
+  <div id="jobs-overlay"></div>
+  <div id="jobs-toast" role="status"></div>
+  <script src="jobs.js"></script>
+</body>
+</html>
