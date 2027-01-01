@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchen Orders | BistroHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="restaurant-kitchen.css">
+</head>
+<body>
+  <header class="kitchen-header"><a class="kitchen-brand" href="restaurant.html"><span>BH</span><div><strong>BistroHub</strong><small>Kitchen orders</small></div></a><div><strong id="kitchen-clock"></strong><small>Kitchen display</small></div><a href="restaurant.html">Order page</a></header>
+  <main class="kitchen-page">
+    <section class="kitchen-heading"><div><p class="eyebrow">KITCHEN DISPLAY</p><h1>Active orders</h1><p>Prepare orders and update kitchen status.</p></div><button id="refresh-orders" type="button">Refresh</button></section>
+    <section class="kitchen-columns">
+      <section class="kitchen-column"><div class="column-heading"><h2>New</h2><span id="new-count">0</span></div><div id="new-orders"></div></section>
+      <section class="kitchen-column"><div class="column-heading"><h2>Preparing</h2><span id="preparing-count">0</span></div><div id="preparing-orders"></div></section>
+      <section class="kitchen-column"><div class="column-heading"><h2>Ready</h2><span id="ready-count">0</span></div><div id="ready-orders"></div></section>
+    </section>
+  </main>
+  <div id="kitchen-toast" role="status"></div>
+  <script src="restaurant-kitchen.js"></script>
+</body>
+</html>
