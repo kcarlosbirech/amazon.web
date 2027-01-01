@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Messages | Northfield Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="school-messages.css">
+</head>
+<body>
+  <header class="school-message-header"><a class="school-message-brand" href="school-portals.html"><span>NA</span><div><strong>Northfield Academy</strong><small>School messages</small></div></a><a href="school-portals.html">← School portals</a></header>
+  <main class="school-message-page">
+    <section class="school-message-heading"><div><p class="eyebrow">ROLE-BASED COMMUNICATION</p><h1>School messages</h1><p>Communicate securely across student, teacher, and administrator roles.</p></div><button id="new-school-message" type="button">+ New message</button></section>
+    <section class="message-layout">
+      <aside class="conversation-list"><label>Role view<select id="message-role"><option>Student</option><option>Teacher</option><option>Administrator</option></select></label><div id="school-conversations"></div></aside>
+      <section class="conversation-panel"><div class="conversation-header"><div><h2 id="conversation-title">Select a conversation</h2><p id="conversation-subtitle">Choose a message thread.</p></div><span id="conversation-role"></span></div><div id="school-message-thread" class="message-thread"><p class="empty-thread">No conversation selected.</p></div><form id="school-reply-form" hidden><label for="school-reply-text">Reply</label><textarea id="school-reply-text" required placeholder="Write a message"></textarea><button type="submit">Send reply</button></form></section>
+    </section>
+  </main>
+  <dialog id="school-message-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>New message</h2><form id="school-message-form"><label>Recipient role<select id="recipient-role"><option>Student</option><option>Teacher</option><option>Administrator</option></select></label><label>Recipient name<input id="recipient-name" required></label><label>Subject<input id="message-subject" required></label><label>Message<textarea id="message-body" required></textarea></label><button type="submit">Send message</button></form></dialog>
+  <div id="school-message-toast" role="status"></div>
+  <script src="school-messages.js"></script>
+</body>
+</html>
