@@ -55,8 +55,10 @@
 
     <section class="government-section tracking-section" id="track">
       <div><p class="eyebrow">APPLICATION TRACKING</p><h2>Track your application</h2><p>Enter your application reference and registered email to view progress.</p></div>
-      <form id="tracking-form"><label>Application reference<input id="tracking-reference" placeholder="NS-2027-000001" required></label><label>Email address<input id="tracking-email" type="email" placeholder="you@example.com" required></label><button type="submit">Track application</button></form>
+      <form id="tracking-form"><label>Application reference<input id="tracking-reference" placeholder="NS-2027-000001" required minlength="10"></label><label>Email address<input id="tracking-email" type="email" placeholder="you@example.com" required></label><button type="submit">Track application</button></form>
       <div id="tracking-result" hidden></div>
+      <div id="tracking-refresh" class="tracking-refresh" hidden><small id="last-checked"></small><button id="refresh-tracking" type="button">Refresh status</button></div>
+      <div id="tracking-alerts" class="tracking-alerts" hidden><strong>Update alerts</strong><p>Receive demo notifications when this application changes.</p><button id="tracking-alert-toggle" type="button" aria-pressed="false">Enable alerts</button></div>
     </section>
 
     <section class="government-section application-history" id="application-history">

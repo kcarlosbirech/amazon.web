@@ -14,6 +14,8 @@ let applicationDrafts=[];
 try{applicationDrafts=JSON.parse(localStorage.getItem("national-service-drafts")||"[]");if(!Array.isArray(applicationDrafts))applicationDrafts=[]}catch{applicationDrafts=[]}
 let governmentNotifications=[];
 try{governmentNotifications=JSON.parse(localStorage.getItem("national-service-notifications")||"[]");if(!Array.isArray(governmentNotifications))governmentNotifications=[]}catch{governmentNotifications=[]}
+let trackingAlertReferences=[];
+try{trackingAlertReferences=JSON.parse(localStorage.getItem("national-service-tracking-alerts")||"[]");if(!Array.isArray(trackingAlertReferences))trackingAlertReferences=[]}catch{trackingAlertReferences=[]}
 let selectedService=null;
 let activeCategory="all";
 let savedOnly=false;
@@ -120,7 +122,8 @@ function submitApplication(event){
   if(!validateApplicationForm())return;
   const values=Object.fromEntries(new FormData(event.target));
   const reference=`NS-2027-${String(Date.now()).slice(-6)}`;
-  const application={reference,serviceId:selectedService.id,serviceName:selectedService.name,status:"Submitted",submittedAt:new Date().toISOString(),email:values.email,name:values.name};
+  const submittedAt=new Date().toISOString();
+  const application={reference,serviceId:selectedService.id,serviceName:selectedService.name,status:"Submitted",submittedAt,email:values.email,name:values.name,statusHistory:[{status:"Submitted",timestamp:submittedAt,message:"Application received."}]};
   applications.unshift(application);
   governmentNotifications.unshift({id:`NOT-${Date.now()}`,title:"Application submitted",message:`${application.serviceName} was submitted successfully.`,createdAt:application.submittedAt,read:false});
   localStorage.setItem("national-service-applications",JSON.stringify(applications));
@@ -218,8 +221,33 @@ function trackApplication(event){
     return;
   }
   result.style.borderLeftColor="#087a55";
-  result.innerHTML=`<h3>${esc(application.serviceName)}</h3><p><strong>Reference:</strong> ${esc(application.reference)}</p><p><strong>Status:</strong> ${esc(application.status)}</p><p>Submitted ${new Date(application.submittedAt).toLocaleString()}</p><div class="tracking-status"><span></span><span></span><span></span></div>`;
+  $("#tracking-refresh").hidden=false;
+  $("#tracking-alerts").hidden=false;
+  const alertsEnabled=trackingAlertReferences.includes(application.reference);
+  $("#tracking-alert-toggle").textContent=alertsEnabled?"Disable alerts":"Enable alerts";
+  $("#tracking-alert-toggle").setAttribute("aria-pressed",String(alertsEnabled));
+  $("#last-checked").textContent=`Last checked ${new Date().toLocaleString()}`;
+  const stages=["Submitted","Under review","Additional information","Decision"];
+  const current=application.status==="Approved"||application.status==="Declined"?3:application.status==="Additional information"?2:application.status==="Under review"?1:0;
+  const estimatedDate=new Date(application.submittedAt);
+  estimatedDate.setDate(estimatedDate.getDate()+15);
+  const nextAction=application.status==="Additional information"?"Review the requested information and respond through your account.":application.status==="Approved"?"Your application is approved. Download or save the decision notice.":application.status==="Declined"?"Review the decision reason and appeal information if available.":"Keep your reference number and check back for updates.";
+  const history=(application.statusHistory||[{status:"Submitted",timestamp:application.submittedAt,message:"Application received."}]).slice().reverse();
+  result.innerHTML=`<h3>${esc(application.serviceName)}</h3><p><strong>Reference:</strong> ${esc(application.reference)}</p><p><strong>Status:</strong> ${esc(application.status)}</p><p>Submitted ${new Date(application.submittedAt).toLocaleString()}</p><p><strong>Estimated decision:</strong> ${estimatedDate.toLocaleDateString()}</p><div class="tracking-next-action"><strong>Next action</strong><p>${esc(nextAction)}</p></div><ol class="tracking-timeline">${stages.map((stage,index)=>`<li class="${index<current?"complete":index===current?"current":""}">${esc(stage)}</li>`).join("")}</ol><h4>Status history</h4><div class="status-history">${history.map(item=>`<div><strong>${esc(item.status)}</strong><span>${esc(item.message)}</span><small>${new Date(item.timestamp).toLocaleString()}</small></div>`).join("")}</div>`;
 }
+$("#refresh-tracking").addEventListener("click",()=>{
+  const event=new Event("submit",{bubbles:true,cancelable:true});
+  $("#tracking-form").dispatchEvent(event);
+});
+$("#tracking-alert-toggle").addEventListener("click",()=>{
+  const reference=$("#tracking-reference").value.trim().toUpperCase();
+  trackingAlertReferences=trackingAlertReferences.includes(reference)?trackingAlertReferences.filter(r=>r!==reference):[...trackingAlertReferences,reference];
+  localStorage.setItem("national-service-tracking-alerts",JSON.stringify(trackingAlertReferences));
+  const enabled=trackingAlertReferences.includes(reference);
+  $("#tracking-alert-toggle").textContent=enabled?"Disable alerts":"Enable alerts";
+  $("#tracking-alert-toggle").setAttribute("aria-pressed",String(enabled));
+  showToast(enabled?"Application alerts enabled":"Application alerts disabled");
+});
 $("#service-search-form").addEventListener("submit",event=>{event.preventEventDefault();renderServices($("#service-search").value.trim().toLowerCase());document.querySelector("#services").scrollIntoView({behavior:"smooth"})});
 $("#view-all-services").addEventListener("click",()=>{renderServices();$("#service-search").value=""});
 $("#show-saved-services").addEventListener("click",()=>{savedOnly=true;activeCategory="all";document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("active",b.dataset.category==="all"));$("#show-saved-services").hidden=true;$("#show-all-services").hidden=false;renderServices()});
