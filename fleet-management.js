@@ -24,6 +24,7 @@ const seed={
 };
 let data;
 try{data=JSON.parse(localStorage.getItem(key)||"null")||structuredClone(seed)}catch{data=structuredClone(seed)}
+if(!data.assignments)data.assignments=[];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[c]);
 const money=v=>`$${Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`;
@@ -41,7 +42,17 @@ function renderOverview(){
 }
 function renderVehicles(){
   const query=$("#vehicle-search").value.trim().toLowerCase();
-  $("#vehicle-table").innerHTML=data.vehicles.filter(v=>`${v.name} ${v.plate} ${v.type}`.toLowerCase().includes(query)).map(v=>`<tr><td><strong>${esc(v.name)}</strong></td><td>${esc(v.plate)}</td><td>${esc(v.type)}</td><td>${Number(v.odometer).toLocaleString()} km</td><td><span class="status-badge ${v.status==="Maintenance"?"due":""}">${esc(v.status)}</span></td><td><div class="table-actions"><button data-edit-vehicle="${v.id}">Edit</button></div></td></tr>`).join("")||'<tr><td colspan="6">No vehicles found.</td></tr>';
+  const availability=$("#availability-filter").value;
+  const assignedVehicleIds=new Set(data.assignments?.map(a=>a.vehicleId)||[]);
+  $("#vehicle-table").innerHTML=data.vehicles.filter(v=>{
+    const matchesText=`${v.name} ${v.plate} ${v.type}`.toLowerCase().includes(query);
+    const status=v.status==="Maintenance"?"Maintenance":assignedVehicleIds.has(v.id)?"Assigned":"Available";
+    return matchesText&&(!availability||status===availability);
+  }).map(v=>{
+    const assigned=data.assignments?.find(a=>a.vehicleId===v.id);
+    const status=v.status==="Maintenance"?"Maintenance":assigned?"Assigned":"Available";
+    return `<tr><td><strong>${esc(v.name)}</strong></td><td>${esc(v.plate)}</td><td>${esc(v.type)}</td><td>${Number(v.odometer).toLocaleString()} km</td><td><span class="status-badge ${status==="Maintenance"?"due":status==="Assigned"?"":""}">${esc(status)}</span></td><td>${esc(assigned?data.drivers.find(d=>d.id===assigned.driverId)?.name||"Unassigned":"—")}</td><td><div class="table-actions"><button data-edit-vehicle="${v.id}">Edit</button><button data-assign-vehicle="${v.id}">Assign</button></div></td></tr>`;
+  }).join("")||'<tr><td colspan="7">No vehicles found.</td></tr>';
 }
 function renderDrivers(){
   $("#driver-table").innerHTML=data.drivers.map(d=>`<tr><td><strong>${esc(d.name)}</strong></td><td>${esc(d.license)}</td><td>${esc(d.phone)}</td><td>${esc(vehicleName(d.vehicleId))}</td><td><span class="status-badge">${esc(d.status)}</span></td><td><div class="table-actions"><button data-edit-driver="${d.id}">Edit</button></div></td></tr>`).join("")||'<tr><td colspan="6">No drivers found.</td></tr>';
@@ -77,8 +88,29 @@ document.querySelectorAll("[data-fleet-view]").forEach(b=>b.addEventListener("cl
 $("#fleet-menu").addEventListener("click",()=>$(".fleet-sidebar").classList.toggle("open"));
 ["vehicle","driver","maintenance","fuel","reminder"].forEach(type=>document.querySelectorAll(`[id^="add-${type}"]`).forEach(b=>b.addEventListener("click",()=>openDialog(type))));
 $("#vehicle-search").addEventListener("input",renderVehicles);
+$("#availability-filter").addEventListener("change",renderVehicles);
 $("#fleet-dialog").querySelector(".dialog-close").addEventListener("click",()=>$("#fleet-dialog").close());
 $("#fleet-form").addEventListener("submit",event=>{event.preventEventDefault();const values=Object.fromEntries(new FormData(event.target));const type=values.type,id=values.id;delete values.type;delete values.id;["odometer","cost","liters"].forEach(k=>{if(values[k]!==undefined)values[k]=Number(values[k])});const collection=type==="vehicle"?"vehicles":type==="driver"?"drivers":type==="maintenance"?"maintenance":type==="fuel"?"fuel":"reminders";if(!id)values.id=`${type.slice(0,3).toUpperCase()}-${Date.now()}`;const index=data[collection].findIndex(x=>x.id===id);if(index>=0)data[collection][index]=values;else data[collection].push(values);$("#fleet-dialog").close();save();showToast(`${type.charAt(0).toUpperCase()+type.slice(1)} saved`)});
 document.addEventListener("click",event=>{const vehicle=event.target.closest("[data-edit-vehicle]");const driver=event.target.closest("[data-edit-driver]");if(vehicle)openDialog("vehicle",vehicle.dataset.editVehicle);if(driver)openDialog("driver",driver.dataset.editDriver)});
+document.addEventListener("click",event=>{
+  const assignment=event.target.closest("[data-assign-vehicle]");
+  if(!assignment)return;
+  $("#assignment-vehicle").innerHTML=data.vehicles.map(v=>`<option value="${v.id}" ${v.id===assignment.dataset.assignVehicle?"selected":""}>${esc(v.name)} · ${esc(v.plate)}</option>`).join("");
+  $("#assignment-driver").innerHTML=data.drivers.filter(d=>d.status==="Active").map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");
+  $("#assignment-date").value=new Date().toISOString().slice(0,10);
+  $("#assignment-dialog").showModal();
+});
+$("#assignment-dialog").querySelector(".dialog-close").addEventListener("click",()=>$("#assignment-dialog").close());
+$("#assignment-form").addEventListener("submit",event=>{
+  event.preventEventDefault();
+  const vehicleId=$("#assignment-vehicle").value;
+  const driverId=$("#assignment-driver").value;
+  const existing=data.assignments.find(a=>a.vehicleId===vehicleId);
+  if(existing){existing.driverId=driverId;existing.date=$("#assignment-date").value;existing.notes=$("#assignment-notes").value.trim()}else{data.assignments.push({id:`ASN-${Date.now()}`,vehicleId,driverId,date:$("#assignment-date").value,notes:$("#assignment-notes").value.trim()})}
+  save();
+  $("#assignment-dialog").close();
+  event.target.reset();
+  showToast("Vehicle assigned");
+});
 $("#export-fleet").addEventListener("click",()=>{const rows=[["Vehicle","Plate","Type","Odometer","Status"],...data.vehicles.map(v=>[v.name,v.plate,v.type,v.odometer,v.status])];const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const link=document.createElement("a");link.href=url;link.download="fleet-vehicles.csv";link.click();URL.revokeObjectURL(url);showToast("Fleet exported")});
 render();
