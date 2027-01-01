@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicle Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fleet-management.css">
+</head>
+<body>
+  <aside class="fleet-sidebar"><a class="fleet-brand" href="fleet-management.html"><span>FM</span><div><strong>FleetOps</strong><small>Vehicle management</small></div></a><nav><button class="active" data-fleet-view="overview">Overview</button><button data-fleet-view="vehicles">Vehicles</button><button data-fleet-view="drivers">Drivers</button><button data-fleet-view="maintenance">Maintenance</button><button data-fleet-view="fuel">Fuel tracking</button><button data-fleet-view="reminders">Service reminders</button></nav><div class="fleet-profile"><span>FM</span><div><strong>Fleet Manager</strong><small>Operations account</small></div></div></aside>
+  <div class="fleet-shell"><header><button id="fleet-menu" type="button">☰</button><div><span>Fleet operations</span><b>/</b><strong id="fleet-title">Overview</strong></div><button id="export-fleet" type="button">Export CSV</button></header><main>
+    <section id="overview-view" class="fleet-view"><div class="fleet-heading"><div><p class="eyebrow">FLEET OVERVIEW</p><h1>Vehicle management</h1><p>Monitor vehicles, drivers, maintenance, fuel, and service reminders.</p></div><button id="add-vehicle" type="button">+ Add vehicle</button></div><div class="fleet-metrics"><article><span>Total vehicles</span><strong id="fleet-vehicle-count">0</strong></article><article><span>Active drivers</span><strong id="fleet-driver-count">0</strong></article><article><span>Maintenance due</span><strong id="fleet-maintenance-count">0</strong></article><article><span>Fuel cost</span><strong id="fleet-fuel-cost">$0</strong></article></div><div class="fleet-grid"><section class="fleet-panel"><div class="panel-heading"><h2>Service reminders</h2></div><div id="overview-reminders"></div></section><section class="fleet-panel"><div class="panel-heading"><h2>Recent maintenance</h2></div><div id="overview-maintenance"></div></section></div></section>
+    <section id="vehicles-view" class="fleet-view" hidden><div class="fleet-heading"><div><h1>Vehicles</h1><p>Manage fleet registry and vehicle status.</p></div><button id="add-vehicle-secondary" type="button">+ Add vehicle</button></div><section class="fleet-panel"><div class="table-tools"><input id="vehicle-search" type="search" placeholder="Search vehicle or plate"></div><div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Plate</th><th>Type</th><th>Odometer</th><th>Status</th><th></th></tr></thead><tbody id="vehicle-table"></tbody></table></div></section></section>
+    <section id="drivers-view" class="fleet-view" hidden><div class="fleet-heading"><div><h1>Drivers</h1><p>Manage driver records and assignments.</p></div><button id="add-driver" type="button">+ Add driver</button></div><section class="fleet-panel"><div class="table-wrap"><table><thead><tr><th>Driver</th><th>License</th><th>Phone</th><th>Assigned vehicle</th><th>Status</th><th></th></tr></thead><tbody id="driver-table"></tbody></table></div></section></section>
+    <section id="maintenance-view" class="fleet-view" hidden><div class="fleet-heading"><div><h1>Maintenance records</h1><p>Track repairs, inspections, and service costs.</p></div><button id="add-maintenance" type="button">+ Add record</button></div><section class="fleet-panel"><div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Service</th><th>Date</th><th>Odometer</th><th>Cost</th><th>Status</th></tr></thead><tbody id="maintenance-table"></tbody></table></div></section></section>
+    <section id="fuel-view" class="fleet-view" hidden><div class="fleet-heading"><div><h1>Fuel tracking</h1><p>Record fuel purchases and operating costs.</p></div><button id="add-fuel" type="button">+ Add fuel record</button></div><div class="fuel-summary"><article><span>Total fuel cost</span><strong id="fuel-total">$0</strong></article><article><span>Fuel entries</span><strong id="fuel-entry-count">0</strong></article></div><section class="fleet-panel"><div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Date</th><th>Liters</th><th>Cost</th><th>Odometer</th></tr></thead><tbody id="fuel-table"></tbody></table></div></section></section>
+    <section id="reminders-view" class="fleet-view" hidden><div class="fleet-heading"><div><h1>Service reminders</h1><p>Stay ahead of scheduled maintenance.</p></div><button id="add-reminder" type="button">+ Add reminder</button></div><section class="fleet-panel"><div id="reminder-list"></div></section></section>
+  </main></div>
+  <dialog id="fleet-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2 id="fleet-dialog-title">Add record</h2><form id="fleet-form"></form></dialog>
+  <div id="fleet-toast" role="status"></div>
+  <script src="fleet-management.js"></script>
+</body>
+</html>
