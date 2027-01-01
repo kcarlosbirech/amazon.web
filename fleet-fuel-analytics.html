@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuel Analytics | FleetOps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fleet-fuel-analytics.css">
+</head>
+<body>
+  <header class="fuel-header"><a class="fuel-brand" href="fleet-management.html"><span>FM</span><div><strong>FleetOps</strong><small>Fuel analytics</small></div></a><a href="fleet-management.html">← Fleet management</a></header>
+  <main class="fuel-page">
+    <section class="fuel-heading"><div><p class="eyebrow">FUEL PERFORMANCE</p><h1>Fuel analytics</h1><p>Review fuel cost, consumption, efficiency, and vehicle comparisons.</p></div><div><select id="fuel-period"><option value="month">This month</option><option value="quarter">This quarter</option><option value="year">This year</option></select><button id="export-fuel" type="button">Export CSV</button></div></section>
+    <section class="fuel-kpis"><article><span>Total fuel cost</span><strong id="fuel-analytics-cost">$0</strong><small>Across recorded entries</small></article><article><span>Fuel consumed</span><strong id="fuel-analytics-liters">0 L</strong><small>Total liters recorded</small></article><article><span>Average cost per liter</span><strong id="fuel-average-liter">$0</strong><small>Fleet average</small></article><article><span>Cost per kilometer</span><strong id="fuel-cost-km">$0</strong><small>Estimated fleet average</small></article></section>
+    <section class="fuel-grid"><article class="fuel-panel"><div class="panel-heading"><div><h2>Fuel cost trend</h2><p>Recorded fuel purchases by month</p></div></div><div class="fuel-chart" id="fuel-chart"></div></article><article class="fuel-panel"><div class="panel-heading"><div><h2>Cost by vehicle</h2><p>Fuel spend distribution</p></div></div><div id="vehicle-fuel-breakdown"></div></article></section>
+  </main>
+  <div id="fuel-toast" role="status"></div>
+  <script src="fleet-fuel-analytics.js"></script>
+</body>
+</html>
