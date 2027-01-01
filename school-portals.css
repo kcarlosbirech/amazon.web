@@ -3,3 +3,5 @@
 .school-header a:focus-visible,.portal-card a:focus-visible{outline:3px solid #2864dc;outline-offset:3px}
 .service-grid h3 a{color:var(--blue);text-decoration:none}
 .parent-portal-link{width:min(1180px,calc(100% - 48px));margin:48px auto;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:24px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px}.parent-portal-link h2{margin:6px 0 8px}.parent-portal-link p{margin:0;color:var(--muted)}.parent-portal-link a{color:var(--blue);font-weight:800;text-decoration:none}@media(max-width:620px){.parent-portal-link{width:calc(100% - 28px);align-items:flex-start;flex-direction:column}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
