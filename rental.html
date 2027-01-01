@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DriveWell | Vehicle Rentals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="rental.css">
+</head>
+<body>
+  <header class="rental-header">
+    <a class="rental-brand" href="rental.html"><span>DW</span><strong>DriveWell</strong></a>
+    <nav><a href="#fleet">Find a vehicle</a><a href="#how-it-works">How it works</a><a href="rental-dashboard.html">Manage rentals</a></nav>
+    <div class="header-actions"><button id="rental-history" type="button">My rentals</button><button id="rental-signin" type="button">Sign in</button></div>
+  </header>
+
+  <main>
+    <section class="rental-hero">
+      <div><p class="eyebrow">YOUR NEXT JOURNEY STARTS HERE</p><h1>Rent the right ride.<br>Go anywhere.</h1><p>Choose from carefully maintained cars, SUVs, vans, and electric vehicles at flexible rates.</p></div>
+      <form id="rental-search" class="rental-search">
+        <label>Pick-up location<select id="pickup-location"><option>New York</option><option>Los Angeles</option><option>Chicago</option><option>Miami</option><option>Seattle</option></select></label>
+        <label>Pick-up date<input id="pickup-date" type="date" required></label>
+        <label>Return date<input id="return-date" type="date" required></label>
+        <label>Vehicle type<select id="vehicle-type-filter"><option value="">Any vehicle</option><option>Economy</option><option>SUV</option><option>Luxury</option><option>Van</option><option>Electric</option></select></label>
+        <button type="submit">Search vehicles</button>
+      </form>
+    </section>
+
+    <section class="rental-section" id="fleet">
+      <div class="section-heading"><div><p class="eyebrow">AVAILABLE VEHICLES</p><h2 id="fleet-heading">Popular rentals</h2></div><select id="rental-sort"><option value="featured">Featured</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="rating">Highest rated</option></select></div>
+      <div class="rental-grid" id="rental-grid"></div>
+      <p id="rental-empty" hidden>No vehicles match your search.</p>
+    </section>
+
+    <section class="rental-section how-section" id="how-it-works">
+      <div class="section-heading"><div><p class="eyebrow">HOW IT WORKS</p><h2>From search to street in minutes</h2></div></div>
+      <div class="how-grid"><article><span>1</span><h3>Choose your vehicle</h3><p>Compare vehicle types, features, and transparent daily rates.</p></article><article><span>2</span><h3>Reserve securely</h3><p>Enter your trip details and confirm the rental in a few steps.</p></article><article><span>3</span><h3>Pick up and go</h3><p>Collect the vehicle, review the agreement, and start your journey.</p></article></div>
+    </section>
+  </main>
+
+  <footer><a class="rental-brand" href="rental.html"><span>DW</span><strong>DriveWell</strong></a><p>Flexible vehicle rentals for every journey.</p><small>© 2027 DriveWell demo</small></footer>
+
+  <dialog id="rental-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="rental-dialog-content"></div></dialog>
+  <aside class="rental-drawer" id="rental-drawer" aria-hidden="true"><div class="drawer-heading"><h2>My rentals</h2><button id="close-rental-drawer" type="button" aria-label="Close rentals">×</button></div><div id="rental-list"></div></aside>
+  <div id="rental-overlay"></div>
+  <div id="rental-toast" role="status"></div>
+  <script src="rental.js"></script>
+</body>
+</html>
