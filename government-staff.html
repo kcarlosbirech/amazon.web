@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Review Dashboard | National Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="government-staff.css">
+</head>
+<body>
+  <aside class="staff-sidebar">
+    <a class="staff-brand" href="government.html"><span>NS</span><div><strong>National Services</strong><small>Staff portal</small></div></a>
+    <nav><button class="active" data-staff-view="queue">Review queue</button><button data-staff-view="assigned">Assigned to me</button><button data-staff-view="completed">Completed</button><button data-staff-view="reports">Reports</button></nav>
+    <div class="staff-profile"><span>SR</span><div><strong>Staff Reviewer</strong><small>Demo staff account</small></div></div>
+  </aside>
+
+  <div class="staff-shell">
+    <header class="staff-topbar">
+      <button id="staff-menu" type="button" aria-label="Toggle staff navigation">☰</button>
+      <div><span>Staff portal</span><b>/</b><strong id="staff-view-title">Review queue</strong></div>
+      <div class="staff-top-actions"><span id="staff-user">Reviewer account</span><button id="staff-signout" type="button">Sign out</button></div>
+    </header>
+
+    <main>
+      <section class="staff-heading"><div><p class="eyebrow">APPLICATION REVIEW</p><h1>Review queue</h1><p>Review submitted applications and record decisions.</p></div><button id="staff-export" type="button">Export queue</button></section>
+      <section class="staff-metrics">
+        <article><span>Submitted</span><strong id="metric-submitted">0</strong></article>
+        <article><span>Under review</span><strong id="metric-review">0</strong></article>
+        <article><span>Completed</span><strong id="metric-completed">0</strong></article>
+        <article><span>Needs information</span><strong id="metric-information">0</strong></article>
+      </section>
+
+      <section class="staff-panel">
+        <div class="staff-panel-heading"><div><h2 id="queue-heading">Applications</h2><p id="queue-description">Submitted applications awaiting review.</p></div><div class="staff-filters"><input id="staff-search" type="search" placeholder="Search reference or applicant"><select id="staff-status-filter"><option value="">All statuses</option><option>Submitted</option><option>Under review</option><option>Additional information</option><option>Approved</option><option>Declined</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Applicant</th><th>Service</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody id="staff-queue-table"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="staff-review-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="staff-review-content"></div></dialog>
+  <div id="staff-toast" role="status"></div>
+  <script src="government-staff.js"></script>
+</body>
+</html>
