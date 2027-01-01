@@ -28,7 +28,10 @@ function openVehicle(id){
   const vehicle=vehicles.find(v=>v.id===id);
   const pickup=filters.pickup||new Date().toISOString().slice(0,10);
   const returnDate=filters.return||new Date(Date.now()+86400000*3).toISOString().slice(0,10);
-  $("#rental-dialog-content").innerHTML=`<p class="eyebrow">RESERVE VEHICLE</p><h2>${esc(vehicle.name)}</h2><div class="booking-summary"><h3>${esc(vehicle.type)} · ${esc(vehicle.transmission)}</h3><p>${vehicle.seats} seats · ${vehicle.bags} bags · ${esc(vehicle.fuel)}</p><p>${esc(filters.location||"New York")} · ${pickup} to ${returnDate}</p></div><form id="rental-booking-form" class="booking-form"><label>Full name<input id="renter-name" required autocomplete="name"></label><label>Email address<input id="renter-email" type="email" required autocomplete="email"></label><label>Driver's license<input id="driver-license" required></label><label>Age<select id="driver-age">${[18,19,20,21,22,23,24,25,26,27,28,29,30,35,40,45,50,55,60,65,70].map(age=>`<option>${age}</option>`).join("")}</select></label><div class="booking-total full">Estimated total: <strong id="rental-total">${money(vehicle.price*3)}</strong></div><button class="full" type="submit">Confirm reservation</button></form>`;
+  const days=Math.max(1,Math.round((new Date(returnDate)-new Date(pickup))/86400000));
+  const rentalTotal=vehicle.price*days;
+  const deposit=vehicle.type==="Luxury"?250:150;
+  $("#rental-dialog-content").innerHTML=`<p class="eyebrow">RESERVE VEHICLE</p><h2>${esc(vehicle.name)}</h2><div class="booking-summary"><h3>${esc(vehicle.type)} · ${esc(vehicle.transmission)}</h3><p>${vehicle.seats} seats · ${vehicle.bags} bags · ${esc(vehicle.fuel)}</p><p>${esc(filters.location||"New York")} · ${pickup} to ${returnDate}</p></div><form id="rental-booking-form" class="booking-form"><label>Full name<input id="renter-name" required autocomplete="name"></label><label>Email address<input id="renter-email" type="email" required autocomplete="email"></label><label>Driver's license<input id="driver-license" required></label><label>Age<select id="driver-age">${[18,19,20,21,22,23,24,25,26,27,28,29,30,35,40,45,50,55,60,65,70].map(age=>`<option>${age}</option>`).join("")}</select></label><div class="payment-summary full"><div><span>Rental (${days} day${days===1?"":"s"})</span><strong>${money(rentalTotal)}</strong></div><div><span>Refundable deposit</span><strong>${money(deposit)}</strong></div><div><strong>Due today</strong><strong>${money(rentalTotal+deposit)}</strong></div></div><label>Card number<input id="payment-card" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" required></label><label>Expiry<input id="payment-expiry" placeholder="MM / YY" autocomplete="cc-exp" required></label><p class="payment-demo full">Demo payment only. Do not enter real card information.</p><button class="full" type="submit">Confirm reservation and payment</button></form>`;
   $("#rental-booking-form").addEventListener("submit",event=>submitRental(event,vehicle,pickup,returnDate));
   $("#rental-dialog").showModal();
 }
@@ -37,12 +40,16 @@ function submitRental(event,vehicle,pickup,returnDate){
   const days=Math.max(1,Math.round((new Date(returnDate)-new Date(pickup))/86400000));
   const conflict=rentals.some(r=>r.vehicleId===vehicle.id&&pickup<=r.returnDate&&returnDate>=r.pickup);
   if(conflict){showToast("This vehicle is unavailable for the selected dates.");return}
-  const rental={id:`REN-${Date.now().toString().slice(-8)}`,vehicleId:vehicle.id,vehicleName:vehicle.name,location:filters.location||"New York",pickup,returnDate,days,total:vehicle.price*days,renter:$("#renter-name").value.trim(),email:$("#renter-email").value.trim(),status:"Confirmed",createdAt:new Date().toISOString()};
+  const card=$("#payment-card").value.replace(/\s/g,"");
+  if(!/^\d{12,19}$/.test(card)){showToast("Enter a valid demo card number.");return}
+  const deposit=vehicle.type==="Luxury"?250:150;
+  const rental={id:`REN-${Date.now().toString().slice(-8)}`,vehicleId:vehicle.id,vehicleName:vehicle.name,location:filters.location||"New York",pickup,returnDate,days,total:vehicle.price*days,deposit,paymentStatus:"Paid",renter:$("#renter-name").value.trim(),email:$("#renter-email").value.trim(),status:"Confirmed",createdAt:new Date().toISOString()};
   rentals.unshift(rental);localStorage.setItem("drivewell-rentals",JSON.stringify(rentals));
   $("#rental-dialog").close();renderRentals();showToast("Vehicle reservation confirmed");
 }
 function renderRentals(){
-  $("#rental-list").innerHTML=rentals.length?rentals.map(r=>`<article class="rental-item"><h3>${esc(r.vehicleName)}</h3><p>${esc(r.location)} · ${r.pickup} to ${r.returnDate}</p><p>${r.days} day${r.days===1?"":"s"} · ${esc(r.renter)}</p><strong>${esc(r.id)} · ${money(r.total)}</strong></article>`).join(""):'<p class="empty-rental">No rentals yet.</p>';
+  $("#rental-list").innerHTML=rentals.length?rentals.map(r=>`<article class="rental-item"><h3>${esc(r.vehicleName)}</h3>  <p>${esc(r.location)} · ${r.pickup} to ${r.returnDate}</p><p>${r.days} day${r.days===1?"":"s"} · ${esc(r.renter)}</p>  <strong>${esc(r.id)} · ${money(r.total)} + ${money(r.deposit||0)} deposit</strong>
+  <p>Payment: ${esc(r.paymentStatus||"Pending")}</p></article>`).join(""):'<p class="empty-rental">No rentals yet.</p>';
 }
 function openRentalDrawer(){renderRentals();$("#rental-drawer").classList.add("open");$("#rental-drawer").setAttribute("aria-hidden","false");$("#rental-overlay").classList.add("show")}
 function closeRentalDrawer(){ $("#rental-drawer").classList.remove("open");$("#rental-drawer").setAttribute("aria-hidden","true");$("#rental-overlay").classList.remove("show") }

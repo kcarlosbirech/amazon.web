@@ -23,7 +23,7 @@ function renderOverview(){
   $("#recent-rentals").innerHTML=rentals.length?rentals.slice(0,5).map(r=>`<div class="rental-row"><span>✓</span><div><strong>${esc(r.renter)} · ${esc(r.vehicleName)}</strong><small>${esc(r.location)} · ${r.pickup} to ${r.returnDate}</small></div><strong>${money(r.total)}</strong></div>`).join(""):'<p style="padding:20px">No rentals yet.</p>';
 }
 function renderRentals(){
-  $("#fleet-rentals-table").innerHTML=rentals.length?rentals.map(r=>`<tr><td><strong>${esc(r.id)}</strong></td><td>${esc(r.renter)}<br>${esc(r.email)}</td><td>${esc(r.vehicleName)}</td><td>${r.pickup}<br>${r.returnDate}</td><td>${money(r.total)}</td><td><span class="status-badge">${esc(r.status)}</span></td><td><button data-return="${r.id}">Mark returned</button></td></tr>`).join(""):'<tr><td colspan="7">No rentals yet.</td></tr>';
+  $("#fleet-rentals-table").innerHTML=rentals.length?rentals.map(r=>`<tr><td><strong>${esc(r.id)}</strong></td><td>${esc(r.renter)}<br>${esc(r.email)}</td><td>${esc(r.vehicleName)}</td><td>${r.pickup}<br>${r.returnDate}</td><td>${money(r.total)}</td><td>${money(r.deposit||0)}</td><td><span class="status-badge">${esc(r.paymentStatus||"Pending")}</span></td><td><span class="status-badge">${esc(r.status)}</span></td><td><button data-return="${r.id}">Mark returned</button></td></tr>`).join(""):'<tr><td colspan="9">No rentals yet.</td></tr>';
 }
 function renderFleet(){
   $("#fleet-grid").innerHTML=fleet.map(v=>`<article class="fleet-card"><h2>${esc(v.name)}</h2><p>${esc(v.type)} · ${v.seats} seats · ${esc(v.plate)}</p><strong>${money(v.price)} / day</strong><span class="status-badge">${esc(v.status)}</span><br><button data-fleet-status="${v.id}">Change status</button></article>`).join("");
