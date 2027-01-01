@@ -12,7 +12,7 @@
 <body>
   <aside class="student-sidebar">
     <a class="student-brand" href="university.html"><span>U</span><div><strong>Northbridge University</strong><small>Student portal</small></div></a>
-    <nav><button class="active" data-student-view="dashboard">Dashboard</button><button data-student-view="registration">Course registration</button><button data-student-view="schedule">My schedule</button><button data-student-view="records">Academic records</button><button data-student-view="transcript">Transcript</button></nav>
+    <nav><button class="active" data-student-view="dashboard">Dashboard</button><button data-student-view="registration">Course registration</button><button data-student-view="schedule">My schedule</button><button data-student-view="records">Academic records</button><button data-student-view="transcript">Transcript</button><button data-student-view="finance">Student finance</button></nav>
     <div class="student-profile"><span>AM</span><div><strong id="student-profile-name">Alex Morgan</strong><small id="student-profile-id">Student ID: NB-2027-0142</small></div></div>
   </aside>
 
@@ -44,9 +44,20 @@
         <div class="student-heading"><div><h1>Official transcript</h1><p>Academic summary and completed coursework.</p></div><button id="download-transcript" type="button">Download transcript</button></div>
         <section class="transcript-panel"><div class="transcript-header"><div><h2>Northbridge University</h2><p>Official academic transcript</p></div><div><strong>Alex Morgan</strong><span>Student ID: NB-2027-0142</span></div></div><div id="transcript-summary"></div><div class="table-wrap"><table><thead><tr><th>Term</th><th>Course</th><th>Credits</th><th>Grade</th></tr></thead><tbody id="transcript-table"></tbody></table></div></section>
       </section>
+
+      <section id="finance-view" class="student-view" hidden>
+        <div class="student-heading"><div><p class="eyebrow">STUDENT FINANCE</p><h1>Tuition and payments</h1><p>Review charges, payments, and your current balance.</p></div><button id="make-payment" type="button">Make a payment</button></div>
+        <div class="finance-summary">
+          <article><span>Total charges</span><strong id="finance-charges">$0.00</strong></article>
+          <article><span>Payments</span><strong id="finance-payments">$0.00</strong></article>
+          <article><span>Current balance</span><strong id="finance-balance">$0.00</strong></article>
+        </div>
+        <section class="student-panel"><div class="panel-heading"><div><h2>Account activity</h2><p>Current term charges and payments</p></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="finance-table"></tbody></table></div></section>
+      </section>
     </main>
   </div>
   <dialog id="registration-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>Registration summary</h2><div id="registration-summary"></div></dialog>
+  <dialog id="payment-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>Make a payment</h2><form id="payment-form"><label>Payment amount<input id="payment-amount" type="number" min="1" step="0.01" required></label><label>Payment method<select id="payment-method"><option>Credit or debit card</option><option>Bank transfer</option></select></label><label>Card or account reference<input id="payment-reference" required placeholder="Demo reference"></label><p class="payment-demo">Demo only. Do not enter real financial information.</p><button type="submit">Submit demo payment</button></form></dialog>
   <div id="student-toast" role="status"></div>
   <script src="university.js"></script>
 </body>

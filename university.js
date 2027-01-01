@@ -16,6 +16,17 @@ const records=[
 const key="northbridge-registration";
 let registered=[];
 try{registered=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(registered))registered=[]}catch{registered=[]}
+const financeKey="northbridge-finance";
+let finance=[];
+try{finance=JSON.parse(localStorage.getItem(financeKey)||"[]");if(!Array.isArray(finance))finance=[]}catch{finance=[]}
+if(!finance.length){
+  finance=[
+    {date:"2027-01-05",description:"Spring tuition",type:"Charge",amount:4850,status:"Due"},
+    {date:"2027-01-05",description:"Student service fee",type:"Charge",amount:320,status:"Due"},
+    {date:"2027-01-08",description:"Financial aid credit",type:"Credit",amount:2200,status:"Applied"}
+  ];
+  localStorage.setItem(financeKey,JSON.stringify(finance));
+}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[c]);
 function showToast(message){const t=$("#student-toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
@@ -41,7 +52,17 @@ function renderRecords(){
   $("#transcript-table").innerHTML=records.map(r=>`<tr><td>${esc(r.term)}</td><td>${esc(r.course)}</td><td>${r.credits}</td><td>${esc(r.grade)}</td></tr>`).join("");
   $("#transcript-summary").innerHTML=`<div class="transcript-summary"><article><span>Total credits</span><strong>${totalCredits}</strong></article><article><span>Cumulative GPA</span><strong>${(totalPoints/totalCredits).toFixed(2)}</strong></article><article><span>Academic standing</span><strong>Good</strong></article></div>`;
 }
-function render(){renderCourses();renderSchedule();renderRecords()}
+function renderFinance(){
+  const charges=finance.filter(f=>f.type==="Charge").reduce((n,f)=>n+Number(f.amount),0);
+  const credits=finance.filter(f=>f.type==="Credit").reduce((n,f)=>n+Number(f.amount),0);
+  const payments=finance.filter(f=>f.type==="Payment").reduce((n,f)=>n+Number(f.amount),0);
+  const balance=charges-credits-payments;
+  $("#finance-charges").textContent=`$${charges.toFixed(2)}`;
+  $("#finance-payments").textContent=`$${(credits+payments).toFixed(2)}`;
+  $("#finance-balance").textContent=`$${balance.toFixed(2)}`;
+  $("#finance-table").innerHTML=finance.map(f=>`<tr><td>${esc(f.date)}</td><td>${esc(f.description)}</td><td>${esc(f.type)}</td><td>${f.type==="Charge"?"":"−"}$${Number(f.amount).toFixed(2)}</td><td>${esc(f.status)}</td></tr>`).join("");
+}
+function render(){renderCourses();renderSchedule();renderRecords();renderFinance()}
 document.querySelectorAll("[data-student-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.studentView)));
 document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
 $("#go-registration").addEventListener("click",()=>showView("registration"));
@@ -65,4 +86,14 @@ function downloadText(filename,text){const url=URL.createObjectURL(new Blob([tex
 $("#download-schedule").addEventListener("click",()=>downloadText("student-schedule.txt",registered.map(c=>`${c.id} ${c.name} | ${c.schedule} | ${c.location}`).join("\n")));
 $("#download-transcript").addEventListener("click",()=>downloadText("academic-transcript.txt",records.map(r=>`${r.term} | ${r.course} | ${r.credits} credits | ${r.grade}`).join("\n")));
 $("#student-signout").addEventListener("click",()=>showToast("Demo student session ended."));
+$("#make-payment").addEventListener("click",()=>$("#payment-dialog").showModal());
+$("#payment-dialog").querySelector(".dialog-close").addEventListener("click",()=>$("#payment-dialog").close());
+$("#payment-form").addEventListener("submit",event=>{
+  event.preventEventDefault();
+  const amount=Number($("#payment-amount").value);
+  if(amount<=0)return;
+  finance.push({date:new Date().toISOString().slice(0,10),description:"Demo payment",type:"Payment",amount,status:"Posted",method:$("#payment-method").value,reference:$("#payment-reference").value});
+  localStorage.setItem(financeKey,JSON.stringify(finance));
+  $("#payment-dialog").close();event.target.reset();renderFinance();showToast("Demo payment posted");
+});
 render();
