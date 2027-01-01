@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Service Requests | Northfield Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="school-services.css">
+</head>
+<body>
+  <header class="service-header"><a class="service-brand" href="school-portals.html"><span>NA</span><div><strong>Northfield Academy</strong><small>Service requests</small></div></a><a href="school-portals.html">← School portals</a></header>
+  <main class="service-page">
+    <section class="service-heading"><div><p class="eyebrow">SCHOOL SUPPORT</p><h1>Service requests</h1><p>Submit and track maintenance, IT, facilities, and student support requests.</p></div><button id="new-service-request" type="button">+ New request</button></section>
+    <section class="service-summary"><article><span>Open requests</span><strong id="open-request-count">0</strong></article><article><span>In progress</span><strong id="progress-request-count">0</strong></article><article><span>Completed</span><strong id="completed-request-count">0</strong></article></section>
+    <section class="service-panel"><div class="panel-heading"><div><h2>Requests</h2><p>School service activity</p></div><select id="request-status-filter"><option value="">All statuses</option><option>Open</option><option>In progress</option><option>Completed</option></select></div><div id="service-request-list"></div></section>
+  </main>
+  <dialog id="service-request-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>New service request</h2><form id="service-request-form"><label>Request title<input name="title" required></label><label>Category<select name="category"><option>Maintenance</option><option>IT support</option><option>Facilities</option><option>Student support</option><option>Other</option></select></label><label>Priority<select name="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></label><label>Location or area<input name="location" required></label><label>Description<textarea name="description" required></textarea></label><button type="submit">Submit request</button></form></dialog>
+  <div id="service-toast" role="status"></div>
+  <script src="school-services.js"></script>
+</body>
+</html>
