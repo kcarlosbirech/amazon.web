@@ -13,6 +13,13 @@ const records=[
   {term:"Spring 2026",course:"Introduction to Psychology",credits:3,grade:"A",points:12},
   {term:"Spring 2026",course:"Ethics and Society",credits:3,grade:"B",points:9}
 ];
+const degreeRequirements=[
+  {name:"University core",detail:"English, mathematics, sciences, and humanities",required:30,completed:24,status:"In progress"},
+  {name:"Computer Science core",detail:"Programming, data structures, and systems",required:42,completed:36,status:"In progress"},
+  {name:"Major electives",detail:"Advanced computer science electives",required:18,completed:9,status:"In progress"},
+  {name:"Capstone experience",detail:"Senior project or approved equivalent",required:6,completed:0,status:"Not started"},
+  {name:"General electives",detail:"Any approved university courses",required:24,completed:18,status:"In progress"}
+];
 const key="northbridge-registration";
 let registered=[];
 try{registered=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(registered))registered=[]}catch{registered=[]}
@@ -62,7 +69,21 @@ function renderFinance(){
   $("#finance-balance").textContent=`$${balance.toFixed(2)}`;
   $("#finance-table").innerHTML=finance.map(f=>`<tr><td>${esc(f.date)}</td><td>${esc(f.description)}</td><td>${esc(f.type)}</td><td>${f.type==="Charge"?"":"−"}$${Number(f.amount).toFixed(2)}</td><td>${esc(f.status)}</td></tr>`).join("");
 }
-function render(){renderCourses();renderSchedule();renderRecords();renderFinance()}
+function renderDegree(){
+  const required=degreeRequirements.reduce((n,r)=>n+r.required,0);
+  const completed=degreeRequirements.reduce((n,r)=>n+r.completed,0);
+  const inProgress=registered.reduce((n,c)=>n+c.credits,0);
+  const remaining=Math.max(0,required-completed-inProgress);
+  const percent=Math.round((completed+inProgress)/required*100);
+  $("#degree-completed").textContent=completed;
+  $("#degree-in-progress").textContent=inProgress;
+  $("#degree-remaining").textContent=remaining;
+  $("#degree-ready").textContent=remaining===0?"Yes":"No";
+  $("#degree-progress-value").textContent=`${percent}%`;
+  $("#degree-progress-bar").style.width=`${Math.min(100,percent)}%`;
+  $("#degree-requirements").innerHTML=degreeRequirements.map(r=>`<div class="requirement-row"><div><strong>${esc(r.name)}</strong><small>${esc(r.detail)}</small></div><div>${r.completed} / ${r.required} credits</div><span class="requirement-status ${r.completed>=r.required?"complete":""}">${esc(r.status)}</span></div>`).join("");
+}
+function render(){renderCourses();renderSchedule();renderRecords();renderFinance();renderDegree()}
 document.querySelectorAll("[data-student-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.studentView)));
 document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
 $("#go-registration").addEventListener("click",()=>showView("registration"));
@@ -96,4 +117,5 @@ $("#payment-form").addEventListener("submit",event=>{
   localStorage.setItem(financeKey,JSON.stringify(finance));
   $("#payment-dialog").close();event.target.reset();renderFinance();showToast("Demo payment posted");
 });
+$("#graduation-request").addEventListener("click",()=>showToast("Graduation review request submitted for demo processing."));
 render();

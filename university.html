@@ -12,7 +12,7 @@
 <body>
   <aside class="student-sidebar">
     <a class="student-brand" href="university.html"><span>U</span><div><strong>Northbridge University</strong><small>Student portal</small></div></a>
-    <nav><button class="active" data-student-view="dashboard">Dashboard</button><button data-student-view="registration">Course registration</button><button data-student-view="schedule">My schedule</button><button data-student-view="records">Academic records</button><button data-student-view="transcript">Transcript</button><button data-student-view="finance">Student finance</button></nav>
+    <nav><button class="active" data-student-view="dashboard">Dashboard</button><button data-student-view="registration">Course registration</button><button data-student-view="schedule">My schedule</button><button data-student-view="records">Academic records</button><button data-student-view="transcript">Transcript</button><button data-student-view="finance">Student finance</button><button data-student-view="degree">Degree audit</button></nav>
     <div class="student-profile"><span>AM</span><div><strong id="student-profile-name">Alex Morgan</strong><small id="student-profile-id">Student ID: NB-2027-0142</small></div></div>
   </aside>
 
@@ -53,6 +53,21 @@
           <article><span>Current balance</span><strong id="finance-balance">$0.00</strong></article>
         </div>
         <section class="student-panel"><div class="panel-heading"><div><h2>Account activity</h2><p>Current term charges and payments</p></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="finance-table"></tbody></table></div></section>
+      </section>
+
+      <section id="degree-view" class="student-view" hidden>
+        <div class="student-heading"><div><p class="eyebrow">DEGREE PROGRESS</p><h1>Degree audit</h1><p>Bachelor of Science in Computer Science · Expected Spring 2028</p></div><button id="graduation-request" type="button">Request graduation review</button></div>
+        <div class="degree-progress">
+          <div><span>Degree completion</span><strong id="degree-progress-value">0%</strong></div>
+          <div class="degree-progress-bar"><span id="degree-progress-bar"></span></div>
+        </div>
+        <div class="degree-summary">
+          <article><span>Credits completed</span><strong id="degree-completed">0</strong></article>
+          <article><span>Credits in progress</span><strong id="degree-in-progress">0</strong></article>
+          <article><span>Credits remaining</span><strong id="degree-remaining">0</strong></article>
+          <article><span>Graduation ready</span><strong id="degree-ready">No</strong></article>
+        </div>
+        <section class="student-panel"><div class="panel-heading"><div><h2>Program requirements</h2><p>Computer Science B.S.</p></div></div><div id="degree-requirements"></div></section>
       </section>
     </main>
   </div>
