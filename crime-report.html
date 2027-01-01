@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Crime Reporting | SafeReport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="crime-report.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="emergency-banner"><strong>Emergency?</strong> Contact local emergency services immediately. This demo is not monitored and does not replace police or emergency services.</div>
+  <header class="report-header">
+    <a class="report-brand" href="crime-report.html"><span>SR</span><div><strong>SafeReport</strong><small>Public reporting portal</small></div></a>
+    <nav><a href="#report">Report an incident</a><a href="#track">Track a report</a><a href="#resources">Safety resources</a></nav>
+  </header>
+
+  <main id="main-content">
+    <section class="report-hero">
+      <div><p class="eyebrow">PUBLIC REPORTING</p><h1>Report an incident.<br>Help keep communities safe.</h1><p>Submit a non-emergency incident report through this demonstration portal. For immediate danger, contact emergency services.</p></div>
+      <div class="hero-safety"><strong>Before you continue</strong><ul><li>Do not enter real sensitive information.</li><li>Do not upload evidence in the demo.</li><li>Emergency situations require emergency services.</li></ul></div>
+    </section>
+
+    <section class="report-section" id="report">
+      <div class="section-heading"><div><p class="eyebrow">NEW REPORT</p><h2>Tell us what happened</h2></div><span>Demo only</span></div>
+      <form id="crime-report-form" novalidate>
+        <fieldset>
+          <legend>Incident details</legend>
+          <label>Incident type<select id="incident-type" required><option value="">Select incident type</option><option>Theft</option><option>Vandalism</option><option>Fraud or scam</option><option>Harassment</option><option>Suspicious activity</option><option>Other</option></select><small class="field-error" hidden></small></label>
+          <label>Date of incident<input id="incident-date" type="date" required><small class="field-error" hidden></small></label>
+          <label>Time of incident<input id="incident-time" type="time" required><small class="field-error" hidden></small></label>
+          <label>Location or area<input id="incident-location" required placeholder="General area, not a precise private address"><small class="field-error" hidden></small></label>
+          <label class="full">Describe what happened<textarea id="incident-description" required minlength="20" placeholder="Describe only non-sensitive demo details"></textarea><small class="field-error" hidden></small></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>People involved</legend>
+          <label>Are you the victim or witness?<select id="reporter-role" required><option value="">Select your role</option><option>Victim</option><option>Witness</option><option>Reporting on behalf of someone</option></select><small class="field-error" hidden></small></label>
+          <label>Known persons or vehicles<input id="people-description" placeholder="Describe safely; avoid personal identifiers"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Evidence and follow-up</legend>
+          <label>Evidence available<select id="evidence-available"><option>None</option><option>Photos</option><option>Video</option><option>Documents</option><option>Witness details</option></select></label>
+          <label>May investigators contact you?<select id="contact-permission"><option>Yes</option><option>No</option></select></label>
+          <label class="full">Additional notes<textarea id="additional-notes" placeholder="Add only safe demo information"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Reporter preference</legend>
+          <label class="checkbox-label"><input id="anonymous-report" type="checkbox"> Submit this report anonymously</label>
+          <div id="contact-fields"><label>Full name<input id="reporter-name" autocomplete="name"></label><label>Email address<input id="reporter-email" type="email" autocomplete="email"></label><label>Phone number<input id="reporter-phone" type="tel" autocomplete="tel"></label></div>
+        </fieldset>
+
+        <div class="form-submit-row"><p><strong>Demo notice:</strong> This report is stored only in this browser.</p><button type="submit">Submit demo report</button></div>
+      </form>
+    </section>
+
+    <section class="report-section tracking-section" id="track">
+      <div><p class="eyebrow">REPORT TRACKING</p><h2>Track a report</h2><p>Enter a demo reference and registered email.</p></div>
+      <form id="report-tracking-form"><label>Report reference<input id="report-reference" placeholder="CR-2027-000001" required></label><label>Email address<input id="report-tracking-email" type="email" placeholder="you@example.com"></label><button type="submit">Track report</button></form>
+      <div id="report-tracking-result" hidden></div>
+    </section>
+
+    <section class="report-section" id="resources">
+      <div class="section-heading"><div><p class="eyebrow">SAFETY RESOURCES</p><h2>Get help</h2></div></div>
+      <div class="resource-grid"><article><h3>Immediate danger</h3><p>Contact local emergency services immediately.</p></article><article><h3>Victim support</h3><p>Seek support from local victim-assistance organizations.</p></article><article><h3>Preserve evidence</h3><p>Use safe and lawful evidence-handling practices.</p></article></div>
+    </section>
+  </main>
+
+  <footer><strong>SafeReport</strong><p>Demonstration public reporting portal.</p><small>Not monitored. Not for emergencies.</small></footer>
+  <dialog id="report-confirmation"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="report-confirmation-content"></div></dialog>
+  <div id="report-toast" role="status"></div>
+  <script src="crime-report.js"></script>
+</body>
+</html>
