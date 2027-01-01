@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Portal | Northfield Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin-portal.css">
+</head>
+<body>
+  <aside class="admin-sidebar"><a class="admin-brand" href="school-portals.html"><span>NA</span><div><strong>Northfield</strong><small>Administrator portal</small></div></a><nav><button class="active" data-admin-view="overview">Overview</button><button data-admin-view="students">Students</button><button data-admin-view="staff">Staff</button><button data-admin-view="classes">Classes</button><button data-admin-view="attendance">Attendance</button><button data-admin-view="fees">Fees</button><button data-admin-view="reports">Reports</button></nav><div class="admin-profile"><span>AP</span><div><strong>Administrator</strong><small>School operations</small></div></div></aside>
+  <div class="admin-shell"><header><button id="admin-menu" type="button">☰</button><div><span>Administrator portal</span><b>/</b><strong id="admin-title">Overview</strong></div><a href="school-portals.html">Portals</a></header><main>
+    <section id="overview-view" class="admin-view"><div class="admin-heading"><div><p class="eyebrow">SCHOOL OVERVIEW</p><h1>Administrator dashboard</h1><p>Monitor school-wide operations and performance.</p></div></div><div class="admin-metrics"><article><span>Students</span><strong id="metric-students">1,284</strong></article><article><span>Staff</span><strong id="metric-staff">96</strong></article><article><span>Classes</span><strong id="metric-classes">48</strong></article><article><span>Fees collected</span><strong id="metric-fees">$684K</strong></article></div><section class="admin-panel"><div class="panel-heading"><h2>Recent activity</h2></div><div id="admin-recent"></div></section></section>
+    <section id="students-view" class="admin-view" hidden><div class="admin-heading"><div><h1>Students</h1><p>Manage student records and enrollment.</p></div><button id="add-student" type="button">+ Add student</button></div><section class="admin-panel"><div class="table-tools"><input id="student-search" type="search" placeholder="Search students"></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Student ID</th><th>Grade</th><th>Guardian</th><th>Status</th></tr></thead><tbody id="admin-students"></tbody></table></div></section></section>
+    <section id="staff-view" class="admin-view" hidden><div class="admin-heading"><h1>Staff</h1></div><section class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Role</th><th>Department</th><th>Status</th></tr></thead><tbody id="admin-staff"></tbody></table></div></section></section>
+    <section id="classes-view" class="admin-view" hidden><div class="admin-heading"><h1>Classes</h1></div><div class="admin-card-grid" id="admin-classes"></div></section>
+    <section id="attendance-view" class="admin-view" hidden><div class="admin-heading"><h1>School attendance</h1></div><section class="admin-panel"><div id="admin-attendance"></div></section></section>
+    <section id="fees-view" class="admin-view" hidden><div class="admin-heading"><h1>Fee management</h1></div><div class="admin-metrics"><article><span>Total due</span><strong>$920K</strong></article><article><span>Collected</span><strong>$684K</strong></article><article><span>Outstanding</span><strong>$236K</strong></article></div><section class="admin-panel"><div id="admin-fees"></div></section></section>
+    <section id="reports-view" class="admin-view" hidden><div class="admin-heading"><h1>Reports</h1></div><div class="report-grid"><button data-report="enrollment">Enrollment report <span>Export CSV →</span></button><button data-report="attendance">Attendance report <span>Export CSV →</span></button><button data-report="fees">Fee report <span>Export CSV →</span></button><button data-report="performance">Academic performance <span>Export CSV →</span></button></div></section>
+  </main></div>
+  <dialog id="admin-student-dialog"><button class="dialog-close" type="button" aria-label="Close">×</button><h2>Add student</h2><form id="admin-student-form"><label>Full name<input name="name" required></label><label>Grade<select name="grade"><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></label><label>Guardian<input name="guardian" required></label><button type="submit">Save student</button></form></dialog>
+  <div id="admin-toast" role="status"></div>
+  <script src="admin-portal.js"></script>
+</body>
+</html>
