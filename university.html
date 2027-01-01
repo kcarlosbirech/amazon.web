@@ -12,7 +12,7 @@
 <body>
   <aside class="student-sidebar">
     <a class="student-brand" href="university.html"><span>U</span><div><strong>Northbridge University</strong><small>Student portal</small></div></a>
-    <nav><button class="active" data-student-view="dashboard">Dashboard</button><button data-student-view="registration">Course registration</button><button data-student-view="schedule">My schedule</button><button data-student-view="records">Academic records</button><button data-student-view="transcript">Transcript</button><button data-student-view="finance">Student finance</button><button data-student-view="degree">Degree audit</button></nav>
+    <nav><button class="active" data-student-view="dashboard">Dashboard</button><button data-student-view="registration">Course registration</button><button data-student-view="schedule">My schedule</button><button data-student-view="records">Academic records</button><button data-student-view="transcript">Transcript</button><button data-student-view="finance">Student finance</button><button data-student-view="degree">Degree audit</button><button data-student-view="performance">Attendance & grades</button></nav>
     <div class="student-profile"><span>AM</span><div><strong id="student-profile-name">Alex Morgan</strong><small id="student-profile-id">Student ID: NB-2027-0142</small></div></div>
   </aside>
 
@@ -68,6 +68,16 @@
           <article><span>Graduation ready</span><strong id="degree-ready">No</strong></article>
         </div>
         <section class="student-panel"><div class="panel-heading"><div><h2>Program requirements</h2><p>Computer Science B.S.</p></div></div><div id="degree-requirements"></div></section>
+      </section>
+
+      <section id="performance-view" class="student-view" hidden>
+        <div class="student-heading"><div><p class="eyebrow">ACADEMIC PERFORMANCE</p><h1>Attendance and grades</h1><p>Review current course progress and attendance.</p></div></div>
+        <div class="performance-summary">
+          <article><span>Overall grade</span><strong id="performance-grade">A-</strong></article>
+          <article><span>Attendance rate</span><strong id="performance-attendance">94%</strong></article>
+          <article><span>Assignments due</span><strong id="performance-due">3</strong></article>
+        </div>
+        <section class="student-panel"><div class="panel-heading"><div><h2>Current course performance</h2><p>Spring 2027</p></div></div><div id="performance-courses"></div></section>
       </section>
     </main>
   </div>

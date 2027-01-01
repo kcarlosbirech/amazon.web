@@ -20,6 +20,11 @@ const degreeRequirements=[
   {name:"Capstone experience",detail:"Senior project or approved equivalent",required:6,completed:0,status:"Not started"},
   {name:"General electives",detail:"Any approved university courses",required:24,completed:18,status:"In progress"}
 ];
+const performanceCourses=[
+  {id:"CS-201",name:"Data Structures",grade:"A",gradePercent:94,attendance:96,due:1},
+  {id:"MATH-240",name:"Linear Algebra",grade:"B+",gradePercent:88,attendance:92,due:1},
+  {id:"ENG-210",name:"Professional Writing",grade:"A-",gradePercent:91,attendance:95,due:1}
+];
 const key="northbridge-registration";
 let registered=[];
 try{registered=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(registered))registered=[]}catch{registered=[]}
@@ -83,7 +88,18 @@ function renderDegree(){
   $("#degree-progress-bar").style.width=`${Math.min(100,percent)}%`;
   $("#degree-requirements").innerHTML=degreeRequirements.map(r=>`<div class="requirement-row"><div><strong>${esc(r.name)}</strong><small>${esc(r.detail)}</small></div><div>${r.completed} / ${r.required} credits</div><span class="requirement-status ${r.completed>=r.required?"complete":""}">${esc(r.status)}</span></div>`).join("");
 }
-function render(){renderCourses();renderSchedule();renderRecords();renderFinance();renderDegree()}
+function renderPerformance(){
+  $("#performance-courses").innerHTML=performanceCourses.map(c=>`
+    <article class="performance-course">
+      <div class="performance-course-heading"><div><strong>${esc(c.id)} · ${esc(c.name)}</strong><span>Current grade: ${esc(c.grade)}</span></div><strong>${c.due} assignment${c.due===1?"":"s"} due</strong></div>
+      <div class="performance-bars">
+        <div class="performance-bar"><label><span>Grade</span><span>${c.gradePercent}%</span></label><div><span style="width:${c.gradePercent}%"></span></div></div>
+        <div class="performance-bar"><label><span>Attendance</span><span>${c.attendance}%</span></label><div><span style="width:${c.attendance}%"></span></div></div>
+      </div>
+    </article>
+  `).join("");
+}
+function render(){renderCourses();renderSchedule();renderRecords();renderFinance();renderDegree();renderPerformance()}
 document.querySelectorAll("[data-student-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.studentView)));
 document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
 $("#go-registration").addEventListener("click",()=>showView("registration"));
