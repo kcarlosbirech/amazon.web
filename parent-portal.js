@@ -1,0 +1,12 @@
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[c]);
+function showView(view){document.querySelectorAll(".parent-view").forEach(el=>el.hidden=el.id!==`${view}-view`);document.querySelectorAll("[data-parent-view]").forEach(b=>b.classList.toggle("active",b.dataset.parentView===view));$("#parent-title").textContent=view.charAt(0).toUpperCase()+view.slice(1)}
+document.querySelectorAll("[data-parent-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.parentView)));
+$("#parent-menu").addEventListener("click",()=>$(".parent-sidebar").classList.toggle("open"));
+$("#parent-updates").innerHTML=[["Grade updated","Mathematics · 94% · 10 minutes ago"],["Attendance recorded","Present · 1 hour ago"],["Assignment due","Essay draft · Jan 18"]].map(r=>`<div class="update-row"><div><strong>${esc(r[0])}</strong><small>${esc(r[1])}</small></div></div>`).join("");
+$("#parent-progress").innerHTML=[["Mathematics","Sarah Miller","A","94%"],["English","James Wilson","B+","88%"],["Science","Noah Kim","A-","91%"]].map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("");
+$("#parent-attendance").innerHTML=[["Monday","Present"],["Tuesday","Present"],["Wednesday","Present"],["Thursday","Absent"]].map(r=>`<div class="attendance-row"><strong>${esc(r[0])}</strong><span>${esc(r[1])}</span></div>`).join("");
+$("#parent-assignment-list").innerHTML=[["Essay draft","English","Due Jan 18","In progress"],["Lab report","Science","Due Jan 20","Submitted"]].map(r=>`<div class="assignment-row"><div><strong>${esc(r[0])}</strong><p>${esc(r[1])} · ${esc(r[2])}</p></div><strong>${esc(r[3])}</strong></div>`).join("");
+$("#parent-fees").innerHTML=[["Tuition","$960","Paid"],["Activities","$240","Due"]].map(r=>`<div class="fee-row"><div><strong>${esc(r[0])}</strong><small>${esc(r[2])}</small></div><strong>${esc(r[1])}</strong></div>`).join("");
+$("#parent-message-list").innerHTML=[["Sarah Miller","Emma is making excellent progress."],["School office","Conference booking is now open."]].map(r=>`<div class="message-row"><div><strong>${esc(r[0])}</strong><p>${esc(r[1])}</p></div></div>`).join("");
+$("#parent-message-form").addEventListener("submit",event=>{event.preventEventDefault();const text=$("#parent-message-text").value.trim();if(!text)return;$("#parent-message-list").insertAdjacentHTML("afterbegin",`<div class="message-row"><div><strong>You</strong><p>${esc(text)}</p></div></div>`);$("#parent-message-text").value=""});

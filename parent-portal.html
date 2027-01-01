@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Portal | Northfield Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="parent-portal.css">
+</head>
+<body>
+  <aside class="parent-sidebar"><a class="parent-brand" href="school-portals.html"><span>NA</span><div><strong>Northfield</strong><small>Parent portal</small></div></a><nav><button class="active" data-parent-view="overview">Overview</button><button data-parent-view="progress">Academic progress</button><button data-parent-view="attendance">Attendance</button><button data-parent-view="assignments">Assignments</button><button data-parent-view="fees">Fees</button><button data-parent-view="messages">Messages</button></nav><div class="parent-profile"><span>MJ</span><div><strong>Michael Johnson</strong><small>Guardian · Emma Johnson</small></div></div></aside>
+  <div class="parent-shell"><header><button id="parent-menu" type="button">☰</button><div><span>Parent portal</span><b>/</b><strong id="parent-title">Overview</strong></div><a href="school-portals.html">School portals</a></header><main>
+    <section id="overview-view" class="parent-view"><div class="parent-heading"><div><p class="eyebrow">FAMILY DASHBOARD</p><h1>Emma's school overview</h1><p>Stay informed about academic progress, attendance, and school updates.</p></div></div><div class="parent-metrics"><article><span>Current GPA</span><strong>3.8</strong></article><article><span>Attendance</span><strong>96%</strong></article><article><span>Assignments due</span><strong>2</strong></article><article><span>Fee balance</span><strong>$240</strong></article></div><section class="parent-panel"><div class="panel-heading"><h2>Recent updates</h2></div><div id="parent-updates"></div></section></section>
+    <section id="progress-view" class="parent-view" hidden><div class="parent-heading"><h1>Academic progress</h1></div><section class="parent-panel"><div class="table-wrap"><table><thead><tr><th>Course</th><th>Teacher</th><th>Current grade</th><th>Progress</th></tr></thead><tbody id="parent-progress"></tbody></table></div></section></section>
+    <section id="attendance-view" class="parent-view" hidden><div class="parent-heading"><h1>Attendance</h1></div><section class="parent-panel"><div id="parent-attendance"></div></section></section>
+    <section id="assignments-view" class="parent-view" hidden><div class="parent-heading"><h1>Assignments</h1></div><section class="parent-panel"><div id="parent-assignment-list"></div></section></section>
+    <section id="fees-view" class="parent-view" hidden><div class="parent-heading"><h1>Fee account</h1></div><div class="parent-metrics"><article><span>Total due</span><strong>$1,200</strong></article><article><span>Paid</span><strong>$960</strong></article><article><span>Balance</span><strong>$240</strong></article></div><section class="parent-panel"><div id="parent-fees"></div></section></section>
+    <section id="messages-view" class="parent-view" hidden><div class="parent-heading"><h1>Messages</h1></div><section class="parent-panel"><div id="parent-message-list"></div><form id="parent-message-form"><input id="parent-message-text" placeholder="Write a message to the school" required><button type="submit">Send</button></form></section></section>
+  </main></div>
+  <script src="parent-portal.js"></script>
+</body>
+</html>
