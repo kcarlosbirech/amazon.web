@@ -25,6 +25,17 @@ const performanceCourses=[
   {id:"MATH-240",name:"Linear Algebra",grade:"B+",gradePercent:88,attendance:92,due:1},
   {id:"ENG-210",name:"Professional Writing",grade:"A-",gradePercent:91,attendance:95,due:1}
 ];
+const resources=[
+  {id:"RES-1",title:"Digital Library",category:"Digital",description:"Search journals, ebooks, databases, and licensed academic publications."},
+  {id:"RES-2",title:"Research Databases",category:"Research",description:"Access discipline-specific databases and scholarly research tools."},
+  {id:"RES-3",title:"Study Rooms",category:"Study",description:"Find available group study rooms and quiet study locations."},
+  {id:"RES-4",title:"Writing Center",category:"Support",description:"Get feedback and support for essays, reports, and academic writing."},
+  {id:"RES-5",title:"Citation Guide",category:"Research",description:"Review APA, MLA, Chicago, and other citation formats."},
+  {id:"RES-6",title:"Tutoring Services",category:"Support",description:"Book individual or group tutoring for supported subjects."}
+];
+let resourceCategory="all",resourceQuery="";
+let savedResources=[];
+try{savedResources=JSON.parse(localStorage.getItem("northbridge-saved-resources")||"[]");if(!Array.isArray(savedResources))savedResources=[]}catch{savedResources=[]}
 const key="northbridge-registration";
 let registered=[];
 try{registered=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(registered))registered=[]}catch{registered=[]}
@@ -99,7 +110,12 @@ function renderPerformance(){
     </article>
   `).join("");
 }
-function render(){renderCourses();renderSchedule();renderRecords();renderFinance();renderDegree();renderPerformance()}
+function renderResources(){
+  const filtered=resources.filter(r=>(resourceCategory==="all"||r.category===resourceCategory)&&`${r.title} ${r.category} ${r.description}`.toLowerCase().includes(resourceQuery));
+  $("#resource-grid").innerHTML=filtered.map(r=>`<article class="resource-card"><h2>${esc(r.title)}</h2><p>${esc(r.description)}</p><div class="resource-card-footer"><span>${esc(r.category)}</span><button class="${savedResources.includes(r.id)?"saved":""}" data-save-resource="${r.id}" type="button" aria-label="${savedResources.includes(r.id)?"Remove saved resource":"Save resource"}">${savedResources.includes(r.id)?"★":"☆"}</button></div></article>`).join("");
+  $("#resource-empty").hidden=filtered.length>0;
+}
+function render(){renderCourses();renderSchedule();renderRecords();renderFinance();renderDegree();renderPerformance();renderResources()}
 document.querySelectorAll("[data-student-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.studentView)));
 document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
 $("#go-registration").addEventListener("click",()=>showView("registration"));
@@ -134,4 +150,13 @@ $("#payment-form").addEventListener("submit",event=>{
   $("#payment-dialog").close();event.target.reset();renderFinance();showToast("Demo payment posted");
 });
 $("#graduation-request").addEventListener("click",()=>showToast("Graduation review request submitted for demo processing."));
+$("#resource-search-form").addEventListener("submit",event=>{event.preventDefault();resourceQuery=$("#resource-search").value.trim().toLowerCase();renderResources()});
+document.querySelectorAll("[data-resource-category]").forEach(b=>b.addEventListener("click",()=>{resourceCategory=b.dataset.resourceCategory;document.querySelectorAll("[data-resource-category]").forEach(x=>x.classList.toggle("active",x===b));renderResources()}));
+document.addEventListener("click",event=>{
+  const save=event.target.closest("[data-save-resource]");
+  if(!save)return;
+  savedResources=savedResources.includes(save.dataset.saveResource)?savedResources.filter(id=>id!==save.dataset.saveResource):[...savedResources,save.dataset.saveResource];
+  localStorage.setItem("northbridge-saved-resources",JSON.stringify(savedResources));
+  renderResources();
+});
 render();

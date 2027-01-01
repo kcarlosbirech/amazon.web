@@ -12,7 +12,7 @@
 <body>
   <aside class="student-sidebar">
     <a class="student-brand" href="university.html"><span>U</span><div><strong>Northbridge University</strong><small>Student portal</small></div></a>
-    <nav><button class="active" data-student-view="dashboard">Dashboard</button><button data-student-view="registration">Course registration</button><button data-student-view="schedule">My schedule</button><button data-student-view="records">Academic records</button><button data-student-view="transcript">Transcript</button><button data-student-view="finance">Student finance</button><button data-student-view="degree">Degree audit</button><button data-student-view="performance">Attendance & grades</button></nav>
+    <nav><button class="active" data-student-view="dashboard">Dashboard</button><button data-student-view="registration">Course registration</button><button data-student-view="schedule">My schedule</button><button data-student-view="records">Academic records</button><button data-student-view="transcript">Transcript</button><button data-student-view="finance">Student finance</button><button data-student-view="degree">Degree audit</button><button data-student-view="performance">Attendance & grades</button><button data-student-view="resources">Library & resources</button></nav>
     <div class="student-profile"><span>AM</span><div><strong id="student-profile-name">Alex Morgan</strong><small id="student-profile-id">Student ID: NB-2027-0142</small></div></div>
   </aside>
 
@@ -78,6 +78,14 @@
           <article><span>Assignments due</span><strong id="performance-due">3</strong></article>
         </div>
         <section class="student-panel"><div class="panel-heading"><div><h2>Current course performance</h2><p>Spring 2027</p></div></div><div id="performance-courses"></div></section>
+      </section>
+
+      <section id="resources-view" class="student-view" hidden>
+        <div class="student-heading"><div><p class="eyebrow">LEARNING SUPPORT</p><h1>Library and resources</h1><p>Find digital collections, research tools, study spaces, and academic support.</p></div></div>
+        <form id="resource-search-form" class="resource-search"><input id="resource-search" type="search" placeholder="Search resources"><button type="submit">Search</button></form>
+        <div class="resource-categories"><button class="active" data-resource-category="all">All resources</button><button data-resource-category="Digital">Digital</button><button data-resource-category="Research">Research</button><button data-resource-category="Study">Study</button><button data-resource-category="Support">Support</button></div>
+        <div class="resource-grid" id="resource-grid"></div>
+        <p id="resource-empty" hidden>No resources match your search.</p>
       </section>
     </main>
   </div>
