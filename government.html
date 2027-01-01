@@ -18,6 +18,16 @@
     <button id="government-signin" type="button">Sign in</button>
   </header>
 
+  <section class="citizen-summary" id="citizen-summary" hidden>
+    <div><p class="eyebrow">MY NATIONAL SERVICES</p><h2>Welcome back</h2></div>
+    <div class="citizen-summary-grid">
+      <article><strong id="summary-applications">0</strong><span>Applications</span></article>
+      <article><strong id="summary-drafts">0</strong><span>Drafts</span></article>
+      <article><strong id="summary-saved">0</strong><span>Saved services</span></article>
+      <article><strong id="summary-unread">0</strong><span>Unread updates</span></article>
+    </div>
+  </section>
+
   <main id="main-content">
     <section class="government-hero">
       <div><p class="eyebrow">PUBLIC SERVICES</p><h1>Government services,<br>made simple.</h1><p>Find services, submit applications, and track your requests in one secure place.</p></div>
@@ -26,6 +36,19 @@
 
     <section class="government-section" id="services">
       <div class="section-heading"><div><p class="eyebrow">SERVICE DIRECTORY</p><h2>Popular services</h2></div><button id="view-all-services" type="button">View all services</button></div>
+      <div class="catalog-controls" aria-label="Service catalog filters">
+        <div class="category-filters" id="category-filters">
+          <button class="active" type="button" data-category="all">All services</button>
+          <button type="button" data-category="Identity">Identity</button>
+          <button type="button" data-category="Travel">Travel</button>
+          <button type="button" data-category="Business">Business</button>
+          <button type="button" data-category="Support">Support</button>
+          <button type="button" data-category="Planning">Planning</button>
+          <button type="button" data-category="Licensing">Licensing</button>
+        </div>
+        <p id="catalog-count" aria-live="polite"></p>
+      </div>
+      <div class="saved-services-bar"><button id="show-saved-services" type="button" aria-controls="service-grid">Saved services (<span id="saved-count">0</span>)</button><button id="show-all-services" type="button" aria-controls="service-grid" hidden>Show all services</button></div>
       <div class="service-grid" id="service-grid"></div>
       <p id="no-services" hidden>No services match your search.</p>
     </section>
@@ -34,6 +57,16 @@
       <div><p class="eyebrow">APPLICATION TRACKING</p><h2>Track your application</h2><p>Enter your application reference and registered email to view progress.</p></div>
       <form id="tracking-form"><label>Application reference<input id="tracking-reference" placeholder="NS-2027-000001" required></label><label>Email address<input id="tracking-email" type="email" placeholder="you@example.com" required></label><button type="submit">Track application</button></form>
       <div id="tracking-result" hidden></div>
+    </section>
+
+    <section class="government-section application-history" id="application-history">
+      <div class="section-heading"><div><p class="eyebrow">YOUR APPLICATIONS</p><h2>Application history</h2></div></div>
+      <div id="application-history-list"></div>
+    </section>
+
+    <section class="government-section notifications-section" id="notifications">
+      <div class="section-heading"><div><p class="eyebrow">NOTIFICATIONS</p><h2>Application updates</h2></div><button id="mark-notifications-read" type="button">Mark all read</button></div>
+      <div id="notification-list"></div>
     </section>
 
     <section class="government-section" id="help">
